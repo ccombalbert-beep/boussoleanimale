@@ -110,8 +110,7 @@ export function scoreChien(race: RaceEspaceItem, r: Reponses): Resultat {
   // brachycéphalie (effort respiratoire) et les prédispositions articulaires
   // ou dorsales (luxation de la rotule, hernie discale, hémivertèbres...)
   // documentées sur de petites races concernent tout autant, sinon plus, que
-  // le seul grand gabarit — corrigé suite à un retour vétérinaire sur ce
-  // calculateur (voir CHECKLIST_REPOSITIONNEMENT.md, chantier 1).
+  // le seul grand gabarit.
   if (r.etage === 'sans_ascenseur') {
     const motifs: string[] = [];
     if (taille === 'grand') motifs.push('son grand gabarit');
