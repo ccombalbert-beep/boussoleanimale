@@ -5,7 +5,7 @@ import { trackEvent } from '../lib/analytics';
 type Espece = 'chien' | 'chat';
 type TailleChien = 'petit' | 'moyen' | 'grand' | 'geant';
 
-// Barème vétérinaire consensuel (AAHA / AAFP / International Cat Care) :
+// Barème indicatif (il n'existe pas de formule officielle) :
 // 1 an = 15 ans humains, 2 ans = 24 ans humains, puis un rythme annuel qui
 // varie selon le gabarit pour les chiens (les grandes races vieillissent
 // plus vite après leur maturité), et fixe pour les chats.
@@ -124,7 +124,7 @@ export default function CalculateurAge() {
       </div>
 
       <p class="text-xs text-encre-700/80">
-        Barème basé sur le consensus vétérinaire AAHA / AAFP (chats) et AAHA (chiens, ajusté par gabarit) : la
+        Barème indicatif, inspiré des repères courants des vétérinaires (il n'existe pas de formule officielle) : la
         première année compte pour 15 ans humains, la deuxième pour 24, puis chaque année supplémentaire ajoute un
         nombre d'années variable selon l'espèce et le gabarit — les grandes races de chien vieillissent plus vite
         après leur maturité que les petites.

@@ -42,14 +42,27 @@ const mesureId = 'G-M7EZ0R77JB';
         var brut = localStorage.getItem(CLE_CONSENTEMENT);
         if (!brut) return false;
         var valeur = JSON.parse(brut);
-        return valeur && valeur.audience === true;
+        return !!valeur && valeur.audience === true && Date.now() - Date.parse(valeur.date) < 183 * 24 * 60 * 60 * 1000;
       } catch (e) {
         return false;
       }
     }
 
     var charge = false;
+    function arreterGA4() {
+      window['ga-disable-' + mesureId] = true;
+      var domaines = ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')];
+      document.cookie.split(';').forEach(function (c) {
+        var nom = c.split('=')[0].trim();
+        if (nom.indexOf('_ga') !== 0) return;
+        domaines.forEach(function (d) {
+          document.cookie = nom + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
+    }
+
     function chargerGA4() {
+      window['ga-disable-' + mesureId] = false;
       if (charge || exclu()) return;
       charge = true;
 
@@ -64,13 +77,14 @@ const mesureId = 'G-M7EZ0R77JB';
       }
       window.gtag = gtag;
       gtag('js', new Date());
-      gtag('config', mesureId);
+      gtag('config', mesureId, { cookie_expires: 395 * 24 * 60 * 60, cookie_update: false });
     }
 
     if (consentementAudience()) chargerGA4();
 
     window.addEventListener('consentement:maj', function (event) {
       if (event.detail && event.detail.audience === true) chargerGA4();
+      else arreterGA4();
     });
   })();
 </script>

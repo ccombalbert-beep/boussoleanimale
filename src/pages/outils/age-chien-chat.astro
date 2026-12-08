@@ -17,7 +17,7 @@ const faq = [
   {
     question: 'Pourquoi le gabarit change-t-il le rythme de vieillissement du chien ?',
     reponse:
-      "Les grandes races atteignent leur taille adulte plus vite mais leur organisme s'use aussi plus rapidement après la maturité — un Chihuahua senior à 10 ans est souvent encore vif, un Berger Allemand du même âge montre déjà des signes de vieillesse marqués. C'est un phénomène documenté, pas une approximation.",
+      "Les grandes races mettent plus de temps à finir leur croissance, mais vieillissent ensuite plus vite — un Chihuahua senior à 10 ans est souvent encore vif, un Berger Allemand du même âge montre déjà des signes de vieillesse marqués. C'est une tendance générale, pas une approximation.",
   },
   {
     question: 'À partir de quel âge un animal est-il considéré comme senior ?',
@@ -40,13 +40,13 @@ const appSchema = webApplicationSchema({
   nom: "Convertisseur d'âge chien et chat en années humaines",
   url: 'https://boussoleanimale.fr/outils/age-chien-chat/',
   description:
-    "Convertit l'âge d'un chien ou d'un chat en équivalent humain avec un barème vétérinaire.",
+    "Convertit l'âge d'un chien ou d'un chat en équivalent humain avec un barème indicatif.",
 });
 ---
 
 <Layout
   title="Âge de mon chien ou chat en années humaines"
-  description="Convertissez l'âge de votre chien ou chat en équivalent humain avec un barème vétérinaire réel (AAHA/AAFP), pas la règle approximative du 'x7'."
+  description="Convertissez l'âge de votre chien ou chat en équivalent humain avec un barème indicatif par gabarit, plutôt que la règle approximative du 'x7'."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appSchema)} is:inline />

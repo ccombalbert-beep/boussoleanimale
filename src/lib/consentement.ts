@@ -7,6 +7,7 @@
 // remettre la case dans le bandeau ET passer la version à 2.
 export const VERSION_CONSENTEMENT = 1;
 const CLE_STOCKAGE = 'consentement-cookies';
+const SIX_MOIS = 183 * 24 * 60 * 60 * 1000;
 
 export type CategorieConsentement = 'audience' | 'publicite';
 
@@ -24,6 +25,8 @@ export function lireConsentement(): Consentement | null {
     if (!brut) return null;
     const valeur = JSON.parse(brut) as Consentement;
     if (valeur.version !== VERSION_CONSENTEMENT) return null;
+    // Le choix expire au bout de 6 mois, comme annoncé dans la politique de confidentialité.
+    if (!(Date.now() - Date.parse(valeur.date) < SIX_MOIS)) return null;
     return valeur;
   } catch {
     return null;
