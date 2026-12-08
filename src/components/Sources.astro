@@ -1,0 +1,23 @@
+---
+// Affiche les sources ; une adresse écrite entre parenthèses devient un lien.
+const { sources } = Astro.props as { sources: string[] };
+const liste = sources.map((s) => {
+  const m = s.match(/^(.*?)\s*\((https:\/\/[^\s]+)\)$/);
+  return m ? { texte: m[1], url: m[2] } : { texte: s, url: undefined };
+});
+---
+
+<div class="mt-2">
+  <p>Sources :</p>
+  <ul class="mt-1 list-disc pl-5">
+    {liste.map(({ texte, url }) => (
+      <li>
+        {url ? (
+          <a href={url} rel="noopener" target="_blank" class="underline hover:text-terracotta-600">{texte}</a>
+        ) : (
+          texte
+        )}
+      </li>
+    ))}
+  </ul>
+</div>

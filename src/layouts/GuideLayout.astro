@@ -1,4 +1,5 @@
 ---
+import Sources from "../components/Sources.astro";
 import { Image, getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
@@ -151,7 +152,7 @@ const faqSchema = data.faq && data.faq.length > 0
 
     <footer class="mt-6 border-t border-sable-300 pt-6 text-sm text-encre-700/80">
       <p>Rédigé par {data.auteur} · Mis à jour le {dateFormatee}</p>
-      <p class="mt-2">Sources : {data.sources.join(' · ')}</p>
+      <Sources sources={data.sources} />
       <a href="/methodologie/" class="mt-2 inline-block hover:text-terracotta-600">
         Comment nous rédigeons nos contenus →
       </a>
