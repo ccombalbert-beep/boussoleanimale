@@ -3,6 +3,8 @@
 // script non essentiel ne doit se charger tant que `consentementDonne()` ne
 // renvoie pas true pour la catégorie concernée. Incrémenter VERSION force un
 // nouveau recueil de consentement (ex. si un nouveau sous-traitant apparaît).
+// Aucune publicité à ce jour : le bandeau ne la propose pas. Avant d'en ajouter,
+// remettre la case dans le bandeau ET passer la version à 2.
 export const VERSION_CONSENTEMENT = 1;
 const CLE_STOCKAGE = 'consentement-cookies';
 

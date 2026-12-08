@@ -22,7 +22,7 @@
       </h2>
       <p class="mt-2 text-sm text-encre-700">
         Boussole Animale utilise des cookies nécessaires au fonctionnement du site. Avec votre accord, nous
-        utilisons aussi des cookies de mesure d'audience et publicitaires pour financer le site gratuitement.
+        utilisons aussi des cookies de mesure d'audience.
         Vous pouvez changer d'avis à tout moment depuis le pied de page. Voir notre <a href="/confidentialite/" class="text-terracotta-600 underline hover:text-terracotta-500">politique de confidentialité</a>.
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
@@ -60,19 +60,12 @@
           </div>
           <input type="checkbox" checked disabled aria-label="Cookies nécessaires, toujours actifs" class="mt-1 h-4 w-4 shrink-0 accent-terracotta-600" />
         </li>
-        <li class="flex items-start justify-between gap-4 border-b border-sable-300 pb-3">
+        <li class="flex items-start justify-between gap-4 pb-1">
           <div>
             <p class="font-medium text-encre-900">Mesure d'audience</p>
             <p class="text-encre-700">Nous aident à comprendre quelles pages sont utiles, de façon agrégée.</p>
           </div>
           <input type="checkbox" data-categorie="audience" aria-label="Autoriser la mesure d'audience" class="mt-1 h-4 w-4 shrink-0 accent-terracotta-600" />
-        </li>
-        <li class="flex items-start justify-between gap-4 pb-1">
-          <div>
-            <p class="font-medium text-encre-900">Publicité</p>
-            <p class="text-encre-700">Permettent l'affichage de publicités display, qui financent la gratuité du site.</p>
-          </div>
-          <input type="checkbox" data-categorie="publicite" aria-label="Autoriser les cookies publicitaires" class="mt-1 h-4 w-4 shrink-0 accent-terracotta-600" />
         </li>
       </ul>
       <div class="mt-4 flex flex-wrap gap-3">
@@ -112,7 +105,6 @@
     const vueSimple = bandeau.querySelector<HTMLElement>('[data-vue-cookies="simple"]')!;
     const vuePerso = bandeau.querySelector<HTMLElement>('[data-vue-cookies="personnaliser"]')!;
     const caseAudience = bandeau.querySelector<HTMLInputElement>('[data-categorie="audience"]')!;
-    const casePublicite = bandeau.querySelector<HTMLInputElement>('[data-categorie="publicite"]')!;
 
     const afficherVueSimple = () => {
       vueSimple.hidden = false;
@@ -121,7 +113,6 @@
     const afficherVuePerso = () => {
       const actuel = lireConsentement();
       caseAudience.checked = actuel?.audience ?? false;
-      casePublicite.checked = actuel?.publicite ?? false;
       vueSimple.hidden = true;
       vuePerso.hidden = false;
     };
@@ -139,13 +130,13 @@
       const action = (event.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;
       if (!action) return;
       if (action === 'accepter') {
-        ecrireConsentement({ audience: true, publicite: true });
+        ecrireConsentement({ audience: true, publicite: false });
         fermer();
       } else if (action === 'refuser') {
         ecrireConsentement({ audience: false, publicite: false });
         fermer();
       } else if (action === 'enregistrer') {
-        ecrireConsentement({ audience: caseAudience.checked, publicite: casePublicite.checked });
+        ecrireConsentement({ audience: caseAudience.checked, publicite: false });
         fermer();
       } else if (action === 'personnaliser') {
         afficherVuePerso();
