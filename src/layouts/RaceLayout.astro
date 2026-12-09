@@ -192,6 +192,8 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         position={data.imagePosition ?? 'center'}
         width={1200}
         height={675}
+        widths={[480, 768, 1200]}
+        sizes="(min-width: 1024px) 1000px, calc(100vw - 2rem)"
         loading="eager"
         fetchpriority="high"
       />
@@ -219,17 +221,19 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Taille</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{data.taille.min}–{data.taille.max} {data.taille.unite}</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">{data.taille.min}–{data.taille.max} {data.taille.unite}
           <div class="mt-2 h-1.5 bg-sable-300">
             <div class="h-full bg-terracotta-500" style={`margin-left:${tailleBarre.left}; width:${tailleBarre.largeur}`} />
           </div>
+          </dd>
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Poids</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{data.poids.min}–{data.poids.max} {data.poids.unite}</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">{data.poids.min}–{data.poids.max} {data.poids.unite}
           <div class="mt-2 h-1.5 bg-sable-300">
             <div class="h-full bg-terracotta-500" style={`margin-left:${poidsBarre.left}; width:${poidsBarre.largeur}`} />
           </div>
+          </dd>
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Espérance de vie</dt>
@@ -241,12 +245,13 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Niveau d'activité</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{niveauActiviteLabel[data.niveauActivite]}</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">{niveauActiviteLabel[data.niveauActivite]}
           <div class="mt-1.5 flex gap-1">
             {[1, 2, 3, 4].map((n) => (
               <span class={`h-1.5 w-4 ${n <= niveauActiviteJauge[data.niveauActivite] ? 'bg-terracotta-500' : 'bg-sable-300'}`} />
             ))}
           </div>
+          </dd>
         </div>
         {data.aboiement && (
           <div class="bg-sable-50 p-4">

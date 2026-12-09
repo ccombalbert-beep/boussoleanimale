@@ -57,12 +57,10 @@ function lireSelectionDepuisUrl(): { espece: 'chien' | 'chat'; slugs: string[] }
 
 export default function Comparateur({ chiens, chats }: Props) {
   const [selection, setSelection] = useState<{ espece: 'chien' | 'chat'; slugs: string[] } | null>(null);
-  const [pret, setPret] = useState(false);
 
   useEffect(() => {
     const initiale = lireSelectionDepuisUrl();
     setSelection(initiale);
-    setPret(true);
     if (initiale) {
       trackEvent('comparateur_vue', { espece: initiale.espece, races: initiale.slugs });
     }
@@ -87,8 +85,6 @@ export default function Comparateur({ chiens, chats }: Props) {
     const params = new URLSearchParams({ especes: nouvelle.espece, races: slugs.join(',') });
     window.history.replaceState(null, '', `/comparateur/?${params.toString()}`);
   }
-
-  if (!pret) return null;
 
   if (!selection || items.length < 2) {
     return (
