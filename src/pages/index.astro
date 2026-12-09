@@ -27,6 +27,14 @@ const racesAffichees = slugsAffiches
   })
   .filter((r): r is { entry: (typeof chiens)[number]; espece: 'chien' | 'chat' } => r !== null);
 
+// Index alphabétique de toutes les fiches : donne à chaque fiche un lien direct
+// depuis l'accueil (la page la plus explorée), en plus du chemin par les hubs
+// /chiens/ et /chats/. Pur maillage interne, aucune donnée nouvelle.
+const parNom = (a: { data: { nom: string } }, b: { data: { nom: string } }) =>
+  a.data.nom.localeCompare(b.data.nom, 'fr');
+const indexChiens = [...chiens].sort(parNom);
+const indexChats = [...chats].sort(parNom);
+
 const derniersGuides = guides
   .sort((a, b) => b.data.dateMiseAJour.valueOf() - a.data.dateMiseAJour.valueOf())
   .slice(0, 3);
@@ -138,6 +146,32 @@ const derniersGuides = guides
       <p class="mt-8 text-center text-sm text-encre-700">
         Aussi : <a href="/comparateur/" class="font-medium text-terracotta-600 hover:text-terracotta-500">le comparateur de races</a>.
       </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 pb-16" aria-labelledby="index-fiches">
+    <h2 id="index-fiches" class="label text-terracotta-600">Toutes les fiches, de A à Z</h2>
+    <div class="mt-6 grid gap-10 sm:grid-cols-2">
+      <div>
+        <h3 class="font-display text-lg font-medium text-encre-900">
+          <a href="/chiens/" class="hover:text-terracotta-600">{indexChiens.length} races de chiens</a>
+        </h3>
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+          {indexChiens.map((entry) => (
+            <li><a href={`/chiens/races/${entry.id}/`} class="text-encre-700 hover:text-terracotta-600">{entry.data.nom}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display text-lg font-medium text-encre-900">
+          <a href="/chats/" class="hover:text-terracotta-600">{indexChats.length} races de chats</a>
+        </h3>
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+          {indexChats.map((entry) => (
+            <li><a href={`/chats/races/${entry.id}/`} class="text-encre-700 hover:text-terracotta-600">{entry.data.nom}</a></li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
