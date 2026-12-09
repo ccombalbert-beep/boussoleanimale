@@ -2,14 +2,17 @@
  * Réduit un texte éditorial (souvent pensé pour l'intro de page, jusqu'à
  * 200 caractères) à une longueur adaptée à une balise meta description
  * (~155 caractères avant troncature Google) — sans jamais couper au milieu
- * d'un mot, et en préférant couper en fin de phrase quand c'est possible.
+ * d'un mot, et en préférant couper en fin de phrase quand c'est possible — mais seulement
+ * si la phrase remplit au moins ~65 % de la place : une description de
+ * 80 caractères gaspille l'espace d'affichage, mieux vaut alors enchaîner
+ * sur la phrase suivante, quitte à finir par « … ».
  */
 export function tronquerPourMeta(texte: string, max = 155): string {
   if (texte.length <= max) return texte;
 
   const zone = texte.slice(0, max);
   const dernierPoint = Math.max(zone.lastIndexOf('. '), zone.lastIndexOf(' — '));
-  if (dernierPoint > max * 0.5) {
+  if (dernierPoint > max * 0.65) {
     return zone.slice(0, dernierPoint + 1).trim();
   }
 

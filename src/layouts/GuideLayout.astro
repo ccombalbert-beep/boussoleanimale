@@ -38,7 +38,7 @@ const articleSchema = {
   headline: data.titre,
   description: data.resume,
   image: new URL(ogImage.src, Astro.site).toString(),
-  datePublished: data.dateMiseAJour.toISOString(),
+  datePublished: (data.datePublication ?? data.dateMiseAJour).toISOString(),
   dateModified: data.dateMiseAJour.toISOString(),
   author: { '@type': 'Organization', name: data.auteur },
   publisher: {
