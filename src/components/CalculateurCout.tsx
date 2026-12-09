@@ -109,6 +109,7 @@ export default function CalculateurCout() {
         <label class="flex items-center gap-3 text-sm font-medium text-encre-900">
           <input
             type="checkbox"
+            class="h-6 w-6"
             checked={assurance}
             onChange={(e) => { const v = e.currentTarget.checked; setAssurance(v); interagir('assurance', v); }}
           />
@@ -118,6 +119,7 @@ export default function CalculateurCout() {
         <label class="flex items-center gap-3 text-sm font-medium text-encre-900">
           <input
             type="checkbox"
+            class="h-6 w-6"
             checked={toilettage}
             onChange={(e) => { const v = e.currentTarget.checked; setToilettage(v); interagir('toilettage', v); }}
           />

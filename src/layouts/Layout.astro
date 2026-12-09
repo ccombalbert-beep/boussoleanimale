@@ -8,6 +8,9 @@ import CompassMark from '../components/CompassMark.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import Analytics from '../components/Analytics.astro';
 import WebVitals from '../components/WebVitals.astro';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import newsreaderLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
 import { tronquerPourMeta } from '../lib/seo';
 
 interface Props {
@@ -100,6 +103,9 @@ const websiteSchema = {
     <meta name="twitter:image" content={absoluteImage} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} is:inline />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={newsreaderLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={newsreaderLatinItalic} crossorigin />
     <ClientRouter />
 
     <slot name="head" />
