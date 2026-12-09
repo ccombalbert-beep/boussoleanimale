@@ -43,9 +43,17 @@ const racesSimilairesPubliees = (data.racesSimilaires ?? [])
 // Sens inverse du "Races citées dans ce guide" de GuideLayout : quels guides
 // citent CETTE race, pour que le maillage circule aussi depuis la fiche.
 const guides = await getCollection('guides');
-const guidesLies = guides.filter((guide) =>
-  (guide.data.racesLiees ?? []).some((r) => r.slug === slug && r.espece === espece)
-);
+// Un guide est « lié » s'il déclare la race dans `racesLiees` OU s'il la
+// cite réellement par un lien dans son texte (ex. classements et listes
+// complètes). Les guides déclarés passent en premier ; on plafonne à 4 pour
+// qu'une fiche très citée ne s'allonge pas d'une pile de cartes.
+const cheminFiche = `/${espece === 'chien' ? 'chiens' : 'chats'}/races/${slug}/`;
+const declare = (guide: (typeof guides)[number]) =>
+  (guide.data.racesLiees ?? []).some((r) => r.slug === slug && r.espece === espece);
+const guidesLies = [
+  ...guides.filter(declare),
+  ...guides.filter((guide) => !declare(guide) && (guide.body ?? '').includes(cheminFiche)),
+].slice(0, 4);
 
 // Numéro de planche : position alphabétique dans le catalogue complet
 // (chiens + chats confondus), façon fiche de spécimen indexée.
@@ -121,7 +129,7 @@ const articleSchema = {
   headline: data.nom,
   description: data.resume,
   image: new URL(ogImage.src, Astro.site).toString(),
-  datePublished: data.dateMiseAJour.toISOString(),
+  datePublished: (data.datePublication ?? data.dateMiseAJour).toISOString(),
   dateModified: data.dateMiseAJour.toISOString(),
   author: { '@type': 'Organization', name: data.auteur },
   publisher: {
@@ -233,7 +241,10 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Espérance de vie</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{data.esperanceDeVie.min}–{data.esperanceDeVie.max} ans</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">
+            {data.esperanceDeVie.min}–{data.esperanceDeVie.max} ans
+            <a href="/outils/age-chien-chat/" class="mt-0.5 block font-sans text-xs font-medium text-terracotta-600 hover:text-terracotta-500">Convertir en âge humain →</a>
+          </dd>
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Type de poil</dt>

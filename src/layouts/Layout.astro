@@ -16,6 +16,7 @@ interface Props {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  noindex?: boolean;
 }
 
 const {
@@ -24,9 +25,17 @@ const {
   image = '/images/og-default.jpg',
   imageWidth = 1200,
   imageHeight = 630,
+  noindex = false,
 } = Astro.props;
 const siteName = 'Boussole Animale';
-const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+// Au-delà de ~60 caractères Google tronque le titre : si le suffixe de marque
+// le fait dépasser, on le retire plutôt que de laisser couper la fin utile.
+// L'accueil garde sa marque quoi qu'il arrive.
+const avecMarque = `${title} · ${siteName}`;
+const fullTitle =
+  title === siteName || (avecMarque.length > 60 && title.length <= 60 && Astro.url.pathname !== '/')
+    ? title
+    : avecMarque;
 const absoluteImage = new URL(image, Astro.site);
 // Le texte source (resume, titre de guide...) est pensé pour l'intro de page,
 // pas pour la largeur d'une balise meta — jusqu'à 200 caractères, alors que
@@ -40,6 +49,7 @@ const organizationSchema = {
   name: siteName,
   url: Astro.site,
   logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
+  sameAs: ['https://www.instagram.com/boussole_animale/'],
 };
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -73,6 +83,7 @@ const websiteSchema = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 
     <meta property="og:type" content="website" />
