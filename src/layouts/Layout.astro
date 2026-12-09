@@ -12,6 +12,7 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import newsreaderLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
 import { tronquerPourMeta } from '../lib/seo';
+import { auteurSchema } from '../lib/auteur';
 
 interface Props {
   title: string;
@@ -53,6 +54,7 @@ const organizationSchema = {
   url: Astro.site,
   logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
   sameAs: ['https://www.instagram.com/boussole_animale/'],
+  founder: auteurSchema(Astro.site!),
 };
 const websiteSchema = {
   '@context': 'https://schema.org',
