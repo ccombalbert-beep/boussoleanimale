@@ -1,12 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { AUTEUR, auteurSchema } from '../lib/auteur';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'À propos de Boussole Animale',
+  url: new URL(AUTEUR.chemin, Astro.site).toString(),
+  inLanguage: 'fr-FR',
+  mainEntity: {
+    ...auteurSchema(Astro.site!),
+    worksFor: { '@type': 'Organization', name: 'Boussole Animale', url: Astro.site },
+  },
+};
 ---
 
 <Layout
   title="À propos"
   description="Boussole Animale est un guide indépendant sur les races de chiens et de chats, pensé pour aider à adopter en connaissance de cause."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} is:inline />
   <div class="mx-auto max-w-2xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]} />
     <h1 class="font-display text-3xl font-medium text-encre-900">À propos de Boussole Animale</h1>
     <div class="prose-race mt-8">
       <p>
@@ -17,6 +33,23 @@ import Layout from '../layouts/Layout.astro';
       <p>
         Notre objectif est d'aider à adopter en connaissance de cause plutôt qu'en fonction d'une photo attendrissante
         — avec des budgets réels, des besoins concrets, et un vrai point de vue sur chaque race.
+      </p>
+
+      <h2>Qui est derrière le site</h2>
+      <p>
+        Boussole Animale est édité par {AUTEUR.nom}, à titre personnel. Il signe les fiches et les guides et en
+        assume la publication ; ses coordonnées d'éditeur figurent dans les <a href="/mentions-legales/">mentions légales</a>.
+      </p>
+
+      <h2>Comment lire nos contenus</h2>
+      <p>
+        Chaque fiche et chaque guide indique ses sources en bas de page ainsi que sa date de dernière mise à jour.
+        Notre <a href="/methodologie/">méthodologie</a> détaille comment elles sont construites, et notre
+        indépendance : aucune race, aucun éleveur ni aucune marque ne paie pour être mieux placé.
+      </p>
+      <p>
+        Nos contenus sont informatifs et ne remplacent pas l'avis d'un vétérinaire. Une erreur, une source
+        manquante, une information à actualiser ? Écrivez-nous via la page <a href="/contact/">contact</a>.
       </p>
     </div>
   </div>

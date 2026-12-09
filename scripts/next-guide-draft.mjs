@@ -70,7 +70,7 @@ faq:
 
 sources:
   - "TODO"
-auteur: "Rédaction Boussole Animale"
+auteur: "Corentin Combalbert"
 dateMiseAJour: ${aujourdHui}
 ---
 ${outilsCommentaire}

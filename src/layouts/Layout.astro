@@ -9,6 +9,7 @@ import CookieBanner from '../components/CookieBanner.astro';
 import Analytics from '../components/Analytics.astro';
 import WebVitals from '../components/WebVitals.astro';
 import { tronquerPourMeta } from '../lib/seo';
+import { auteurSchema } from '../lib/auteur';
 
 interface Props {
   title: string;
@@ -50,6 +51,7 @@ const organizationSchema = {
   url: Astro.site,
   logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
   sameAs: ['https://www.instagram.com/boussole_animale/'],
+  founder: auteurSchema(Astro.site!),
 };
 const websiteSchema = {
   '@context': 'https://schema.org',

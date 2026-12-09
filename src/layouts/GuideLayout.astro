@@ -3,6 +3,7 @@ import Sources from "../components/Sources.astro";
 import { Image, getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
+import { AUTEUR, auteurSchema } from '../lib/auteur';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BoutonFavori from '../components/BoutonFavori.tsx';
 import CompassMark from '../components/CompassMark.astro';
@@ -40,7 +41,7 @@ const articleSchema = {
   image: new URL(ogImage.src, Astro.site).toString(),
   datePublished: (data.datePublication ?? data.dateMiseAJour).toISOString(),
   dateModified: data.dateMiseAJour.toISOString(),
-  author: { '@type': 'Organization', name: data.auteur },
+  author: auteurSchema(Astro.site!),
   publisher: {
     '@type': 'Organization',
     name: 'Boussole Animale',
@@ -151,7 +152,9 @@ const faqSchema = data.faq && data.faq.length > 0
     </div>
 
     <footer class="mt-6 border-t border-sable-300 pt-6 text-sm text-encre-700/80">
-      <p>Rédigé par {data.auteur} · Mis à jour le {dateFormatee}</p>
+      <p>
+        Publié par <a href={AUTEUR.chemin} class="hover:text-terracotta-600" rel="author">{data.auteur}</a> · Mis à jour le {dateFormatee}
+      </p>
       <Sources sources={data.sources} />
       <a href="/methodologie/" class="mt-2 inline-block hover:text-terracotta-600">
         Comment nous rédigeons nos contenus →
