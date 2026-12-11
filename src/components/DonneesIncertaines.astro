@@ -1,0 +1,56 @@
+---
+// Données de la fiche qui ne reposent pas sur une source directe : ce qui est
+// affiché, pourquoi c'est incertain, et les sources trouvées (même partielles).
+// Une adresse écrite entre parenthèses devient un lien, comme dans Sources.astro.
+interface Donnee {
+  champ: string;
+  valeur: string;
+  niveau: 'estimation' | 'source partielle';
+  explication: string;
+  sources?: string[];
+}
+const { donnees } = Astro.props as { donnees: Donnee[] };
+const lier = (s: string) => {
+  const m = s.match(/^(.*?)\s*\((https:\/\/[^\s]+)\)$/);
+  return m ? { texte: m[1], url: m[2] } : { texte: s, url: undefined };
+};
+---
+
+<section class="mt-6 border border-sable-300 bg-sable-50 p-4 text-sm text-encre-700" aria-labelledby="incertain-titre">
+  <h2 id="incertain-titre" class="font-display text-base font-medium text-encre-900">Données à nuancer</h2>
+  <p class="mt-1">
+    Ces informations ne reposent pas sur une source directe. Nous indiquons ce que nous avons trouvé, sans l'avoir
+    toujours relu en entier.
+  </p>
+  <dl class="mt-3 space-y-3">
+    {donnees.map((d) => (
+      <div>
+        <dt class="font-medium text-encre-900">
+          {d.champ} : {d.valeur}
+          <span class="ml-1 text-xs font-normal uppercase tracking-wide text-encre-700/80">
+            {d.niveau === 'estimation' ? 'estimation éditoriale' : 'source partielle'}
+          </span>
+        </dt>
+        <dd class="mt-1">
+          <p>{d.explication}</p>
+          {d.sources && d.sources.length > 0 && (
+            <ul class="mt-1 list-disc pl-5">
+              {d.sources.map((s) => {
+                const { texte, url } = lier(s);
+                return (
+                  <li>
+                    {url ? (
+                      <a href={url} rel="noopener" target="_blank" class="underline hover:text-terracotta-600">{texte}</a>
+                    ) : (
+                      texte
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

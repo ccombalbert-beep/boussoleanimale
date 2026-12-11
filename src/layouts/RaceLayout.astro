@@ -1,11 +1,13 @@
 ---
 import Sources from "../components/Sources.astro";
+import DonneesIncertaines from "../components/DonneesIncertaines.astro";
 import { Image, getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompassMark from '../components/CompassMark.astro';
 import BoutonFavori from '../components/BoutonFavori.tsx';
+import { palierPrixAchat } from '../lib/budget';
 
 interface Props {
   data: CollectionEntry<'chiens' | 'chats'>['data'];
@@ -297,13 +299,18 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <p class="label text-white/80">Prix d'achat (éleveur)</p>
-          <p class="mt-1 font-display text-2xl text-white">{data.budget.prixAchatMin}–{data.budget.prixAchatMax} €</p>
+          <p class="mt-1 font-display text-2xl text-white">{palierPrixAchat(data.budget.prixAchatMin, data.budget.prixAchatMax)}</p>
         </div>
         <div>
           <p class="label text-white/80">Coût mensuel estimé</p>
           <p class="mt-1 font-display text-2xl text-white">{data.budget.coutMensuelMin}–{data.budget.coutMensuelMax} €</p>
         </div>
       </div>
+      <p class="mt-4 text-sm text-white/80">
+        Ordres de grandeur : estimation éditoriale de décembre 2026, pas un barème officiel. Les prix réels varient
+        selon l'élevage, la lignée et la région et peuvent sortir de ces repères.
+        <a href="/methodologie/#budgets" class="underline hover:text-white">Comment nous les établissons</a>.
+      </p>
       <a
         href={`/outils/cout-mensuel-${espece === 'chien' ? 'chien' : 'chat'}/`}
         class="mt-4 inline-block text-sm font-medium text-terracotta-400 hover:text-terracotta-500"
@@ -367,6 +374,9 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
     <!-- Sources & méthodologie -->
     <footer class="mt-6 border-t border-sable-300 pt-6 text-sm text-encre-700/80">
       <p>Rédigé par {data.auteur} · Mis à jour le {dateFormatee}</p>
+      {data.donneesIncertaines && data.donneesIncertaines.length > 0 && (
+        <DonneesIncertaines donnees={data.donneesIncertaines} />
+      )}
       <Sources sources={data.sources} />
       <a href="/methodologie/" class="mt-2 inline-block hover:text-terracotta-600">
         Comment nous rédigeons nos fiches →

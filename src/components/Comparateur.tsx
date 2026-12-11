@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
+import { palierPrixAchat } from '../lib/budget';
 
 type NiveauActivite = 'faible' | 'modere' | 'eleve' | 'tres_eleve';
 type Aboiement = 'rare' | 'occasionnel' | 'frequent';
@@ -114,7 +115,7 @@ export default function Comparateur({ chiens, chats }: Props) {
       : []),
     { label: 'Adapté appartement', rendu: (i) => (i.adapteAppartement ? 'Oui' : 'Non') },
     { label: 'Compatible enfants', rendu: (i) => (i.adapteEnfants ? 'Oui' : 'Non') },
-    { label: "Prix d'achat", rendu: (i) => `${i.prixAchatMin}–${i.prixAchatMax} €` },
+    { label: "Prix d'achat (ordre de grandeur)", rendu: (i) => palierPrixAchat(i.prixAchatMin, i.prixAchatMax) },
     { label: 'Coût mensuel', rendu: (i) => `${i.coutMensuelMin}–${i.coutMensuelMax} €` },
   ];
 

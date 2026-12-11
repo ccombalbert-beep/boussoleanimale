@@ -108,6 +108,21 @@ const raceSchema = ({ image }: SchemaContext) => z.object({
   racesSimilaires: z.array(z.string()).optional(),
   sources: z.array(z.string()).min(1),
 
+  // Données affichées qui ne reposent pas sur une source directe : ce qu'on
+  // montre, le niveau de certitude et les sources trouvées (même partielles).
+  // Rendu par DonneesIncertaines.astro, au-dessus de la liste des sources.
+  donneesIncertaines: z
+    .array(
+      z.object({
+        champ: z.string(),
+        valeur: z.string(),
+        niveau: z.enum(['estimation', 'source partielle']),
+        explication: z.string(),
+        sources: z.array(z.string()).optional(),
+      })
+    )
+    .optional(),
+
   auteur: z.string(),
   dateMiseAJour: z.date(),
 });
