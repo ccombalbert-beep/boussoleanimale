@@ -8,7 +8,11 @@ import CompassMark from '../components/CompassMark.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import Analytics from '../components/Analytics.astro';
 import WebVitals from '../components/WebVitals.astro';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import newsreaderLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
 import { tronquerPourMeta } from '../lib/seo';
+import { auteurSchema } from '../lib/auteur';
 
 interface Props {
   title: string;
@@ -16,6 +20,7 @@ interface Props {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  noindex?: boolean;
 }
 
 const {
@@ -24,9 +29,17 @@ const {
   image = '/images/og-default.jpg',
   imageWidth = 1200,
   imageHeight = 630,
+  noindex = false,
 } = Astro.props;
 const siteName = 'Boussole Animale';
-const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+// Au-delà de ~60 caractères Google tronque le titre : si le suffixe de marque
+// le fait dépasser, on le retire plutôt que de laisser couper la fin utile.
+// L'accueil garde sa marque quoi qu'il arrive.
+const avecMarque = `${title} · ${siteName}`;
+const fullTitle =
+  title === siteName || (avecMarque.length > 60 && title.length <= 60 && Astro.url.pathname !== '/')
+    ? title
+    : avecMarque;
 const absoluteImage = new URL(image, Astro.site);
 // Le texte source (resume, titre de guide...) est pensé pour l'intro de page,
 // pas pour la largeur d'une balise meta — jusqu'à 200 caractères, alors que
@@ -40,6 +53,8 @@ const organizationSchema = {
   name: siteName,
   url: Astro.site,
   logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
+  sameAs: ['https://www.instagram.com/boussole_animale/'],
+  founder: auteurSchema(Astro.site!),
 };
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -73,6 +88,7 @@ const websiteSchema = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 
     <meta property="og:type" content="website" />
@@ -89,6 +105,9 @@ const websiteSchema = {
     <meta name="twitter:image" content={absoluteImage} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} is:inline />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={newsreaderLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={newsreaderLatinItalic} crossorigin />
     <ClientRouter />
 
     <slot name="head" />
@@ -153,6 +172,7 @@ const websiteSchema = {
           <a href="/contact/" class="hover:text-terracotta-600">Contact</a>
           <a href="/mentions-legales/" class="hover:text-terracotta-600">Mentions légales</a>
           <a href="/confidentialite/" class="hover:text-terracotta-600">Confidentialité</a>
+          <a href="/conditions-utilisation/" class="hover:text-terracotta-600">Conditions d'utilisation</a>
           <button
             type="button"
             data-ouvrir-cookies

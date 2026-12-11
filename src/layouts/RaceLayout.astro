@@ -4,6 +4,7 @@ import DonneesIncertaines from "../components/DonneesIncertaines.astro";
 import { Image, getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
+import { AUTEUR, auteurSchema } from '../lib/auteur';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompassMark from '../components/CompassMark.astro';
 import BoutonFavori from '../components/BoutonFavori.tsx';
@@ -45,9 +46,17 @@ const racesSimilairesPubliees = (data.racesSimilaires ?? [])
 // Sens inverse du "Races citées dans ce guide" de GuideLayout : quels guides
 // citent CETTE race, pour que le maillage circule aussi depuis la fiche.
 const guides = await getCollection('guides');
-const guidesLies = guides.filter((guide) =>
-  (guide.data.racesLiees ?? []).some((r) => r.slug === slug && r.espece === espece)
-);
+// Un guide est « lié » s'il déclare la race dans `racesLiees` OU s'il la
+// cite réellement par un lien dans son texte (ex. classements et listes
+// complètes). Les guides déclarés passent en premier ; on plafonne à 4 pour
+// qu'une fiche très citée ne s'allonge pas d'une pile de cartes.
+const cheminFiche = `/${espece === 'chien' ? 'chiens' : 'chats'}/races/${slug}/`;
+const declare = (guide: (typeof guides)[number]) =>
+  (guide.data.racesLiees ?? []).some((r) => r.slug === slug && r.espece === espece);
+const guidesLies = [
+  ...guides.filter(declare),
+  ...guides.filter((guide) => !declare(guide) && (guide.body ?? '').includes(cheminFiche)),
+].slice(0, 4);
 
 // Numéro de planche : position alphabétique dans le catalogue complet
 // (chiens + chats confondus), façon fiche de spécimen indexée.
@@ -123,9 +132,9 @@ const articleSchema = {
   headline: data.nom,
   description: data.resume,
   image: new URL(ogImage.src, Astro.site).toString(),
-  datePublished: data.dateMiseAJour.toISOString(),
+  datePublished: (data.datePublication ?? data.dateMiseAJour).toISOString(),
   dateModified: data.dateMiseAJour.toISOString(),
-  author: { '@type': 'Organization', name: data.auteur },
+  author: auteurSchema(Astro.site!),
   publisher: {
     '@type': 'Organization',
     name: 'Boussole Animale',
@@ -194,6 +203,8 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         position={data.imagePosition ?? 'center'}
         width={1200}
         height={675}
+        widths={[480, 768, 1200]}
+        sizes="(min-width: 1024px) 1000px, calc(100vw - 2rem)"
         loading="eager"
         fetchpriority="high"
       />
@@ -221,21 +232,26 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Taille</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{data.taille.min}–{data.taille.max} {data.taille.unite}</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">{data.taille.min}–{data.taille.max} {data.taille.unite}
           <div class="mt-2 h-1.5 bg-sable-300">
             <div class="h-full bg-terracotta-500" style={`margin-left:${tailleBarre.left}; width:${tailleBarre.largeur}`} />
           </div>
+          </dd>
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Poids</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{data.poids.min}–{data.poids.max} {data.poids.unite}</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">{data.poids.min}–{data.poids.max} {data.poids.unite}
           <div class="mt-2 h-1.5 bg-sable-300">
             <div class="h-full bg-terracotta-500" style={`margin-left:${poidsBarre.left}; width:${poidsBarre.largeur}`} />
           </div>
+          </dd>
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Espérance de vie</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{data.esperanceDeVie.min}–{data.esperanceDeVie.max} ans</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">
+            {data.esperanceDeVie.min}–{data.esperanceDeVie.max} ans
+            <a href="/outils/age-chien-chat/" class="mt-0.5 block font-sans text-xs font-medium text-terracotta-600 hover:text-terracotta-500">Convertir en âge humain →</a>
+          </dd>
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Type de poil</dt>
@@ -243,12 +259,13 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
         </div>
         <div class="bg-sable-50 p-4">
           <dt class="label text-encre-700/80">Niveau d'activité</dt>
-          <dd class="mt-1 font-display text-lg text-encre-900">{niveauActiviteLabel[data.niveauActivite]}</dd>
+          <dd class="mt-1 font-display text-lg text-encre-900">{niveauActiviteLabel[data.niveauActivite]}
           <div class="mt-1.5 flex gap-1">
             {[1, 2, 3, 4].map((n) => (
               <span class={`h-1.5 w-4 ${n <= niveauActiviteJauge[data.niveauActivite] ? 'bg-terracotta-500' : 'bg-sable-300'}`} />
             ))}
           </div>
+          </dd>
         </div>
         {data.aboiement && (
           <div class="bg-sable-50 p-4">
@@ -373,7 +390,9 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
 
     <!-- Sources & méthodologie -->
     <footer class="mt-6 border-t border-sable-300 pt-6 text-sm text-encre-700/80">
-      <p>Rédigé par {data.auteur} · Mis à jour le {dateFormatee}</p>
+      <p>
+        Publié par <a href={AUTEUR.chemin} class="hover:text-terracotta-600" rel="author">{data.auteur}</a> · Mis à jour le {dateFormatee}
+      </p>
       {data.donneesIncertaines && data.donneesIncertaines.length > 0 && (
         <DonneesIncertaines donnees={data.donneesIncertaines} />
       )}

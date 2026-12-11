@@ -95,6 +95,7 @@ export default function CalculateurCoutChat() {
         <label class="flex items-center gap-3 text-sm font-medium text-encre-900">
           <input
             type="checkbox"
+            class="h-6 w-6"
             checked={assurance}
             onChange={(e) => { const v = e.currentTarget.checked; setAssurance(v); interagir('assurance', v); }}
           />
@@ -104,6 +105,7 @@ export default function CalculateurCoutChat() {
         <label class="flex items-center gap-3 text-sm font-medium text-encre-900">
           <input
             type="checkbox"
+            class="h-6 w-6"
             checked={exterieur}
             onChange={(e) => { const v = e.currentTarget.checked; setExterieur(v); interagir('exterieur', v); }}
           />

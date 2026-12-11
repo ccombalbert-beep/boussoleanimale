@@ -124,6 +124,10 @@ const raceSchema = ({ image }: SchemaContext) => z.object({
     .optional(),
 
   auteur: z.string(),
+  // Date du premier commit du fichier (git) — vraie date de publication,
+  // distincte de la dernière mise à jour. Optionnelle : retombe sur
+  // dateMiseAJour si absente.
+  datePublication: z.date().optional(),
   dateMiseAJour: z.date(),
 });
 
@@ -183,6 +187,7 @@ const guideSchema = ({ image }: SchemaContext) =>
       .optional(),
     sources: z.array(z.string()).min(1),
     auteur: z.string(),
+    datePublication: z.date().optional(),
     dateMiseAJour: z.date(),
   });
 

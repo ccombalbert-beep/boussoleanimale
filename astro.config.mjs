@@ -60,6 +60,9 @@ export default defineConfig({
     preact(),
     mdx(),
     sitemap({
+      // /favoris/ lit le localStorage du visiteur : aucune valeur pour la
+      // recherche, la page est en noindex et doit rester hors sitemap.
+      filter: (page) => !page.endsWith('/favoris/'),
       // Priorité et fréquence par type de page — Google les ignore very
       // largement pour le classement, mais elles restent un signal correct
       // pour les autres moteurs et documentent l'architecture du site.
