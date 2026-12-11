@@ -40,20 +40,31 @@ const RACES_PAR_TAILLE: Record<Taille, { slug: string; nom: string }[]> = {
   ],
 };
 
+// Prix mensuel moyen d'une assurance santé chien selon la formule, d'après le
+// baromètre du comparateur lecomparateurassurance.com (mars 2026, 4 996 primes).
+type Formule = 'economique' | 'intermediaire' | 'premium';
+const ASSURANCE_FORMULE: Record<Formule, number> = { economique: 12, intermediaire: 28, premium: 44 };
+const FORMULE_LIBELLE: Record<Formule, string> = {
+  economique: 'Économique (environ 12 €)',
+  intermediaire: 'Intermédiaire (environ 28 €)',
+  premium: 'Premium (environ 44 €)',
+};
+
 export default function CalculateurCout() {
   const [taille, setTaille] = useState<Taille>('moyen');
   const [gamme, setGamme] = useState<Gamme>('standard');
   const [assurance, setAssurance] = useState(false);
+  const [formule, setFormule] = useState<Formule>('intermediaire');
   const [toilettage, setToilettage] = useState(false);
 
   const detail = useMemo(() => {
     const alimentation = ALIMENTATION[taille][gamme];
     const hygieneVeterinaireBase = HYGIENE_VETERINAIRE_BASE[taille];
-    const assuranceCout = assurance ? (taille === 'grand' ? 35 : taille === 'moyen' ? 28 : 20) : 0;
+    const assuranceCout = assurance ? ASSURANCE_FORMULE[formule] : 0;
     const toilettageCout = toilettage ? 40 : 0;
     const total = alimentation + hygieneVeterinaireBase + assuranceCout + toilettageCout;
     return { alimentation, hygieneVeterinaireBase, assuranceCout, toilettageCout, total };
-  }, [taille, gamme, assurance, toilettage]);
+  }, [taille, gamme, assurance, formule, toilettage]);
 
   const totalAnime = useAnimatedNumber(detail.total);
 
@@ -115,6 +126,23 @@ export default function CalculateurCout() {
           />
           Assurance / mutuelle santé
         </label>
+        {assurance && (
+          <label class="flex flex-col gap-1 text-sm text-encre-900">
+            Formule d'assurance
+            <select
+              class="min-h-11 border border-sable-400 bg-white px-3"
+              value={formule}
+              onChange={(e) => { const v = e.currentTarget.value as Formule; setFormule(v); interagir('formule_assurance', v); }}
+            >
+              {(Object.keys(ASSURANCE_FORMULE) as Formule[]).map((f) => (
+                <option value={f}>{FORMULE_LIBELLE[f]}</option>
+              ))}
+            </select>
+            <span class="text-xs text-encre-700/80">
+              Moyennes d'un baromètre de comparateur (mars 2026), pas un devis ; le prix réel dépend de l'âge et de la race.
+            </span>
+          </label>
+        )}
 
         <label class="flex items-center gap-3 text-sm font-medium text-encre-900">
           <input
