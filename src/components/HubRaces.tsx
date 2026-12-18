@@ -2,8 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import BoutonFavori from './BoutonFavori';
 import { trackEvent } from '../lib/analytics';
 
-type NiveauActivite = 'faible' | 'modere' | 'eleve' | 'tres_eleve';
-type Aboiement = 'rare' | 'occasionnel' | 'frequent';
+import type { Aboiement, NiveauActivite } from '../lib/raceScoring';
 
 export interface RaceItem {
   slug: string;

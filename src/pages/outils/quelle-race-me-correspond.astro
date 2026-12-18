@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { webApplicationSchema } from '../../lib/schemas';
-import QuizRace, { type RaceQuizItem } from '../../components/QuizRace.tsx';
+import QuizRace from '../../components/QuizRace.tsx';
+import type { RaceQuizItem } from '../../lib/scoringQuiz';
 
 // Pool de races du quiz = tout le catalogue publié, pas une sélection
 // figée : une nouvelle fiche chien apparaît automatiquement ici au prochain

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { trackEvent } from '../lib/analytics';
+import type { Espece } from '../lib/raceScoring';
 
-type Espece = 'chien' | 'chat';
 type TailleChien = 'petit' | 'moyen' | 'grand' | 'geant';
 
 // Barème indicatif (il n'existe pas de formule officielle) :

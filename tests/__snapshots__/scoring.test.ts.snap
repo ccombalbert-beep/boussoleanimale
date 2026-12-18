@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`scoring diagnostic unifié > empreinte complète du score global 1`] = `"efbcbe6b0f28e0a9"`;
+
+exports[`scoring espace vital > empreinte complète chats 1`] = `"5239ed2d73993108"`;
+
+exports[`scoring espace vital > empreinte complète chiens 1`] = `"57b91042ba3ca883"`;
+
+exports[`scoring quiz race > empreinte complète 1`] = `"bc34ceddeb144baf"`;
