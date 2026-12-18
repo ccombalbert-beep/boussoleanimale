@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import DiagnosticUnifie, { type RaceDiagnosticItem } from '../../components/DiagnosticUnifie.tsx';
+import DiagnosticUnifie from '../../components/DiagnosticUnifie.tsx';
+import type { RaceDiagnosticItem } from '../../lib/scoringDiagnostic';
 import { webApplicationSchema } from '../../lib/schemas';
 
 // Même pool que les autres outils : tout le catalogue publié, chiens et

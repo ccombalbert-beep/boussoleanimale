@@ -1,0 +1,32 @@
+name: Check
+
+# Filet de sécurité : Netlify déploie chaque push sur main, ce workflow
+# signale au plus tôt une erreur de type, un test cassé, un build en échec
+# ou un lien interne cassé (sur les PR, avant la fusion).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Types, tests, build, liens internes
+        run: npm run check

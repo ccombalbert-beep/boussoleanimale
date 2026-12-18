@@ -3,7 +3,12 @@
 // unifié (DiagnosticUnifie.tsx) — extraites ici pour ne pas dupliquer trois
 // fois les mêmes seuils "petit/moyen/grand" et "bas/moyen/élevé".
 
+// Vocabulaire des fiches (content.config.ts) partagé par les outils ;
+// tests/types.test.ts vérifie qu'il reste identique aux schémas.
 export type NiveauActivite = 'faible' | 'modere' | 'eleve' | 'tres_eleve';
+export type Aboiement = 'rare' | 'occasionnel' | 'frequent';
+export type Espece = 'chien' | 'chat';
+export type Experience = 'debutant' | 'confirme';
 export const NIVEAU_ORDRE: Record<NiveauActivite, number> = { faible: 0, modere: 1, eleve: 2, tres_eleve: 3 };
 
 export type TailleChien = 'petit' | 'moyen' | 'grand';

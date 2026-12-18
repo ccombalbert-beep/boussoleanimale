@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import CalculateurEspaceVital, { type RaceEspaceItem } from '../../components/CalculateurEspaceVital.tsx';
+import CalculateurEspaceVital from '../../components/CalculateurEspaceVital.tsx';
+import type { RaceEspaceItem } from '../../lib/scoringEspace';
 import { webApplicationSchema } from '../../lib/schemas';
 
 // Pool de races = tout le catalogue publié, chiens et chats confondus, comme

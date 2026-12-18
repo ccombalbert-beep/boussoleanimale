@@ -19,11 +19,27 @@ export interface Consentement {
   version: number;
 }
 
+// Le localStorage est modifiable par l'utilisateur ou une extension : on ne
+// fait confiance qu'à un objet qui a exactement la forme écrite par
+// ecrireConsentement().
+function estConsentement(valeur: unknown): valeur is Consentement {
+  if (typeof valeur !== 'object' || valeur === null) return false;
+  const v = valeur as Record<string, unknown>;
+  return (
+    v.necessaire === true &&
+    typeof v.audience === 'boolean' &&
+    typeof v.publicite === 'boolean' &&
+    typeof v.date === 'string' &&
+    typeof v.version === 'number'
+  );
+}
+
 export function lireConsentement(): Consentement | null {
   try {
     const brut = localStorage.getItem(CLE_STOCKAGE);
     if (!brut) return null;
-    const valeur = JSON.parse(brut) as Consentement;
+    const valeur: unknown = JSON.parse(brut);
+    if (!estConsentement(valeur)) return null;
     if (valeur.version !== VERSION_CONSENTEMENT) return null;
     // Le choix expire au bout de 6 mois, comme annoncé dans la politique de confidentialité.
     if (!(Date.now() - Date.parse(valeur.date) < SIX_MOIS)) return null;

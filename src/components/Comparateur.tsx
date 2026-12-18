@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
 import { palierPrixAchat } from '../lib/budget';
-
-type NiveauActivite = 'faible' | 'modere' | 'eleve' | 'tres_eleve';
-type Aboiement = 'rare' | 'occasionnel' | 'frequent';
+import type { Aboiement, NiveauActivite } from '../lib/raceScoring';
 
 export interface CompareItem {
   slug: string;

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -11,7 +11,7 @@ import { webApplicationSchema } from '../../lib/schemas';
 // Comparateur.tsx — même stratégie que HubRaces.tsx pour les filtres et
 // FavorisListe.tsx pour les favoris. Cette page précharge donc tout le
 // catalogue d'une espèce, jamais une race à la fois.
-async function versCompareItem(entry: any, espece: 'chien' | 'chat'): Promise<CompareItem> {
+async function versCompareItem(entry: CollectionEntry<'chiens' | 'chats'>, espece: 'chien' | 'chat'): Promise<CompareItem> {
   const image = await getImage({
     src: entry.data.image,
     width: 400,
