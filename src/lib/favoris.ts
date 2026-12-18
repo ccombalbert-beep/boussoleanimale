@@ -11,15 +11,19 @@ export type Favoris = Record<TypeFavori, string[]>;
 
 const VIDE: Favoris = { chiens: [], chats: [], guides: [] };
 
+function listeDeSlugs(valeur: unknown): string[] {
+  return Array.isArray(valeur) ? valeur.filter((s): s is string => typeof s === 'string') : [];
+}
+
 export function lireFavoris(): Favoris {
   try {
     const brut = localStorage.getItem(CLE_STOCKAGE);
     if (!brut) return { ...VIDE };
-    const valeur = JSON.parse(brut);
+    const valeur: Partial<Record<TypeFavori, unknown>> = JSON.parse(brut);
     return {
-      chiens: Array.isArray(valeur.chiens) ? valeur.chiens : [],
-      chats: Array.isArray(valeur.chats) ? valeur.chats : [],
-      guides: Array.isArray(valeur.guides) ? valeur.guides : [],
+      chiens: listeDeSlugs(valeur.chiens),
+      chats: listeDeSlugs(valeur.chats),
+      guides: listeDeSlugs(valeur.guides),
     };
   } catch {
     return { ...VIDE };
