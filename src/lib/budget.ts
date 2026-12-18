@@ -30,6 +30,9 @@ export function palierPrixAchat(min: number, max: number): string {
   const bas = palier(min);
   const haut = palier(max);
   if (bas === haut) return libelle(bas);
+  // Une fourchette qui couvre le premier et le dernier palier n'a plus de
+  // borne chiffrée de part et d'autre : on affiche les deux extrémités.
+  if (bas === 0 && haut === SEUILS.length) return `${libelle(0)} à ${libelle(SEUILS.length)}`;
   if (bas === 0) return `moins de ${format(SEUILS[haut])} €`;
   if (haut === SEUILS.length) return `plus de ${format(SEUILS[bas - 1])} €`;
   return `${format(SEUILS[bas - 1])} à ${format(SEUILS[haut])} €`;

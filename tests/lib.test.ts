@@ -40,11 +40,11 @@ describe('palierPrixAchat', () => {
     expect(normaliser(palierPrixAchat(min, max))).toBe(attendu);
   });
 
-  // Bug latent observé, figé tel quel (non corrigé dans ce lot) : une fourchette
-  // large qui part sous 700 € et dépasse 2 500 € lit SEUILS[4], indéfini.
-  // Aucune fiche du catalogue actuel n'est dans ce cas (le build passe).
-  it('plante sur une fourchette < 700 € jusqu’à > 2 500 €', () => {
-    expect(() => palierPrixAchat(500, 3000)).toThrow(TypeError);
+  // Régression : une fourchette large qui part sous 700 € et dépasse 2 500 €
+  // lisait SEUILS[4] (indéfini) et plantait.
+  it('fourchette couvrant tous les paliers', () => {
+    expect(normaliser(palierPrixAchat(500, 3000))).toBe('moins de 700 € à plus de 2 500 €');
+    expect(normaliser(palierPrixAchat(0, 5000))).toBe('moins de 700 € à plus de 2 500 €');
   });
 });
 
