@@ -79,3 +79,28 @@ export function notesSante(p: PredispositionsSante): string[] {
   }
   return notes;
 }
+
+// Départage des races à score égal. Sans ça, c'est l'ordre du catalogue
+// (alphabétique) qui tranche, et les mêmes races sortent toujours.
+// 1. `ecart` : distance entre le besoin de la race et ce que le visiteur peut
+//    offrir (plus petit = mieux), quand l'outil sait le mesurer.
+// 2. À égalité parfaite, un ordre dérivé des réponses et du slug : stable pour
+//    des réponses identiques, mais qui ne favorise aucune race d'un profil à
+//    l'autre.
+export function departager(slugA: string, slugB: string, reponses: object, ecartA = 0, ecartB = 0): number {
+  if (ecartA !== ecartB) return ecartA - ecartB;
+  const cle = Object.values(reponses).join('|');
+  return empreinte(`${cle}|${slugA}`) - empreinte(`${cle}|${slugB}`);
+}
+
+// FNV-1a 32 bits, suivi d'un brassage final (celui de MurmurHash3) pour que
+// deux clés proches ne donnent pas des ordres proches.
+function empreinte(texte: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < texte.length; i++) {
+    h = Math.imul(h ^ texte.charCodeAt(i), 0x01000193);
+  }
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+}

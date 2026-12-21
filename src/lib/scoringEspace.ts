@@ -1,4 +1,4 @@
-import { NIVEAU_ORDRE, SURFACE_RANG, tailleChien, type Espece, type NiveauActivite, type Surface } from './raceScoring';
+import { NIVEAU_ORDRE, SURFACE_RANG, TAILLE_ORDRE, tailleChien, type Espece, type NiveauActivite, type Surface } from './raceScoring';
 
 export type Exterieur = 'aucun' | 'balcon' | 'jardin';
 export type Etage = 'rdc_ascenseur' | 'sans_ascenseur';
@@ -68,7 +68,9 @@ export function scoreChien(race: RaceEspaceItem, r: Reponses): Resultat {
     raisons.push({ texte: `Gabarit ${taille} : la surface déclarée est un peu juste, ce chien a besoin de plus d'espace pour circuler et se poser confortablement.`, positif: false });
   }
 
-  if (!race.adapteAppartement) {
+  // Avec une grande surface et un jardin, le logement n'est plus un
+  // appartement exigu : la réserve "appartement" ne s'applique pas.
+  if (!race.adapteAppartement && !(surfaceRang >= 2 && r.exterieur === 'jardin')) {
     if (surfaceRang >= 2) {
       score -= 1;
       raisons.push({ texte: 'Cette race n\'est pas documentée comme spécialement adaptée à l\'appartement, même si la surface aide.', positif: false });
@@ -154,4 +156,15 @@ export function scoreChat(race: RaceEspaceItem, r: Reponses): Resultat {
   }
 
   return { race, score, raisons };
+}
+
+// Écart entre ce que la race demande et ce que le logement offre, utilisé
+// seulement pour départager des scores égaux. Chien : gabarit + activité face
+// à surface + extérieur. Chat : aucun écart, la surface au sol dit trop peu de
+// son besoin (voir scoreChat) — seul l'ordre neutre de departager() joue.
+export function ecartLogement(race: RaceEspaceItem, r: Reponses): number {
+  if (race.espece === 'chat') return 0;
+  const besoin = TAILLE_ORDRE[tailleChien(race.poidsMin, race.poidsMax)] + NIVEAU_ORDRE[race.niveauActivite];
+  const offre = SURFACE_RANG[r.surface!] + (r.exterieur === 'jardin' ? 2 : r.exterieur === 'balcon' ? 1 : 0);
+  return Math.abs(besoin - offre);
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
+import { departager } from '../lib/raceScoring';
 import { scoreRace, type Reponses, type RaceQuizItem } from '../lib/scoringQuiz';
 
 interface Props {
@@ -120,7 +121,7 @@ export default function QuizRace({ races }: Props) {
 
   const resultats = [...races]
     .map((race) => ({ race, ...scoreRace(race, reponses) }))
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || departager(a.race.slug, b.race.slug, reponses))
     .slice(0, 3);
 
   // Tunnel de conversion : démarrage au montage (implicite, ce useEffect ne

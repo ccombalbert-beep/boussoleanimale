@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
 import { notesSante } from '../lib/raceScoring';
-import { scoreGlobal, type Reponses, type RaceDiagnosticItem } from '../lib/scoringDiagnostic';
+import { scoreGlobal, comparerResultats, type Reponses, type RaceDiagnosticItem } from '../lib/scoringDiagnostic';
 
 interface Props {
   races: RaceDiagnosticItem[];
@@ -117,7 +117,7 @@ export default function DiagnosticUnifie({ races }: Props) {
 
   const racesFiltrees = races.filter((r) => r.espece === reponses.espece);
   const resultats = termine
-    ? [...racesFiltrees].map((race) => scoreGlobal(race, reponses)).sort((a, b) => b.score - a.score).slice(0, 4)
+    ? [...racesFiltrees].map((race) => scoreGlobal(race, reponses)).sort((a, b) => comparerResultats(a, b, reponses)).slice(0, 4)
     : [];
 
   useEffect(() => {
