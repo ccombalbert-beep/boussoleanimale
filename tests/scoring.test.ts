@@ -49,6 +49,12 @@ describe('scoring espace vital', () => {
     expect(res.score).toBe(-10);
   });
 
+  it('chien: grande surface et jardin lèvent la réserve appartement', () => {
+    const res = scoreChien(racesDiagnostic[3], { espece: 'chien', surface: 'grande', exterieur: 'jardin', etage: 'rdc_ascenseur' });
+    // gabarit +3, jardin +2, aucune pénalité appartement
+    expect(res.score).toBe(5);
+  });
+
   it('chat: race adaptée à l’appartement', () => {
     const res = scoreChat(racesDiagnostic[5], { espece: 'chat', surface: 'petite', exterieur: 'aucun', etage: 'rdc_ascenseur' });
     expect(res.score).toBe(3);

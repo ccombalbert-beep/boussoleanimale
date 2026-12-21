@@ -1,5 +1,5 @@
-import { BUDGET_ORDRE, NIVEAU_ORDRE, budgetRace, type BudgetNiveau, type Espece, type Experience, type Surface } from './raceScoring';
-import { scoreChien, scoreChat, type RaceEspaceItem, type Exterieur, type Etage } from './scoringEspace';
+import { BUDGET_ORDRE, NIVEAU_ORDRE, budgetRace, departager, type BudgetNiveau, type Espece, type Experience, type Surface } from './raceScoring';
+import { scoreChien, scoreChat, ecartLogement, type RaceEspaceItem, type Exterieur, type Etage } from './scoringEspace';
 
 // Diagnostic unifié : ajoute budget, présence quotidienne et expérience aux
 // critères d'espace déjà scorés par CalculateurEspaceVital.tsx (scoreChien /
@@ -155,4 +155,12 @@ export function scoreGlobal(race: RaceDiagnosticItem, r: Reponses): Resultat {
     score: espaceRes.score + budgetCritere.score + presenceCritere.score + experienceCritere.score,
     criteres: [espaceCritere, budgetCritere, presenceCritere, experienceCritere],
   };
+}
+
+// Ordre d'affichage : meilleur score d'abord, puis départage des égalités.
+export function comparerResultats(a: Resultat, b: Resultat, r: Reponses): number {
+  return (
+    b.score - a.score ||
+    departager(a.race.slug, b.race.slug, r, ecartLogement(a.race, r), ecartLogement(b.race, r))
+  );
 }

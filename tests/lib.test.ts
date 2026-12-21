@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { budgetRace, notesSante, tailleChien } from '../src/lib/raceScoring';
+import { budgetRace, notesSante, tailleChien, departager } from '../src/lib/raceScoring';
 import { palierPrixAchat } from '../src/lib/budget';
 import { tronquerPourMeta } from '../src/lib/seo';
 
@@ -163,5 +163,20 @@ describe('favoris', () => {
     expect(lireFavoris()).toEqual({ chiens: [], chats: [], guides: [] });
     stockage.set(CLE, '{oups');
     expect(lireFavoris()).toEqual({ chiens: [], chats: [], guides: [] });
+  });
+});
+
+describe('departager', () => {
+  const reponses = { surface: 'grande' };
+
+  it('privilégie le plus petit écart', () => {
+    expect(departager('a', 'b', reponses, 0, 1)).toBeLessThan(0);
+  });
+
+  it('stable et antisymétrique à écart égal', () => {
+    const ordre = departager('a', 'b', reponses);
+    expect(ordre).not.toBe(0);
+    expect(departager('a', 'b', reponses)).toBe(ordre);
+    expect(departager('b', 'a', reponses)).toBe(-ordre);
   });
 });

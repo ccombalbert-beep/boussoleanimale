@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
-import { notesSante } from '../lib/raceScoring';
-import { scoreChien, scoreChat, type RaceEspaceItem, type Reponses } from '../lib/scoringEspace';
+import { departager, notesSante } from '../lib/raceScoring';
+import { scoreChien, scoreChat, ecartLogement, type RaceEspaceItem, type Reponses } from '../lib/scoringEspace';
 
 interface Props {
   races: RaceEspaceItem[];
@@ -84,7 +84,11 @@ export default function CalculateurEspaceVital({ races }: Props) {
   const resultats = termine
     ? [...racesFiltrees]
         .map((race) => (reponses.espece === 'chien' ? scoreChien(race, reponses) : scoreChat(race, reponses)))
-        .sort((a, b) => b.score - a.score)
+        .sort(
+          (a, b) =>
+            b.score - a.score ||
+            departager(a.race.slug, b.race.slug, reponses, ecartLogement(a.race, reponses), ecartLogement(b.race, reponses))
+        )
         .slice(0, 4)
     : [];
 
