@@ -63,6 +63,7 @@ const guidesLies = [
 const catalogue = [...chiensPublies, ...chatsPublies].sort((a, b) => a.data.nom.localeCompare(b.data.nom, 'fr'));
 const numeroPlanche = catalogue.findIndex((entry) => entry.data.nom === data.nom) + 1;
 
+const nf = (n: number) => n.toLocaleString('fr-FR');
 const niveauActiviteLabel: Record<string, string> = {
   faible: 'Faible',
   modere: 'Modéré',
@@ -135,6 +136,11 @@ const articleSchema = {
   datePublished: (data.datePublication ?? data.dateMiseAJour).toISOString(),
   dateModified: data.dateMiseAJour.toISOString(),
   author: auteurSchema(Astro.site!),
+  // Sources déjà affichées en bas de page, déclarées aussi dans le balisage.
+  citation: data.sources.map((s) => {
+    const m = s.match(/^(.*?)\s*\((https:\/\/[^\s]+)\)$/);
+    return m ? { '@type': 'CreativeWork', name: m[1], url: m[2] } : { '@type': 'CreativeWork', name: s };
+  }),
   publisher: {
     '@type': 'Organization',
     name: 'Boussole Animale',
@@ -178,6 +184,16 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
       <h1 class="mt-3 font-display text-4xl font-medium leading-tight text-encre-900">{data.nom}</h1>
       {data.nomLatin && <p class="mt-1 font-display italic text-encre-700/80">{data.nomLatin}</p>}
       <p class="mt-4 font-display text-lg italic text-encre-700">{data.resume}</p>
+      <!-- Réponse directe, générée uniquement à partir des champs de la fiche
+           (aucun chiffre saisi à la main) : une phrase autonome que les moteurs
+           de réponse peuvent citer telle quelle. -->
+      <p class="mt-3 text-sm text-encre-900" data-reponse-rapide>
+        <strong>{data.nom} en bref :</strong>{' '}
+        {nf(data.taille.min)}–{nf(data.taille.max)} cm, {nf(data.poids.min)}–{nf(data.poids.max)} kg, espérance de vie de {data.esperanceDeVie.min} à {data.esperanceDeVie.max} ans.{' '}
+        Coût mensuel estimé : {data.budget.coutMensuelMin}–{data.budget.coutMensuelMax} €, prix d'achat : {palierPrixAchat(data.budget.prixAchatMin, data.budget.prixAchatMax)}.{' '}
+        Niveau d'activité : {niveauActiviteLabel[data.niveauActivite].toLowerCase()}.{' '}
+        {data.adapteAppartement ? 'Adapté' : 'Peu adapté'} à l'appartement.
+      </p>
     </header>
 
     <!-- Sommaire ancré -->
@@ -391,7 +407,7 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
     <!-- Sources & méthodologie -->
     <footer class="mt-6 border-t border-sable-300 pt-6 text-sm text-encre-700/80">
       <p>
-        Publié par <a href={AUTEUR.chemin} class="hover:text-terracotta-600" rel="author">{data.auteur}</a> · Mis à jour le {dateFormatee}
+        Publié par <a href={AUTEUR.chemin} class="hover:text-terracotta-600" rel="author">{data.auteur}</a> · Mis à jour le <time datetime={data.dateMiseAJour.toISOString().slice(0, 10)}>{dateFormatee}</time>
       </p>
       {data.donneesIncertaines && data.donneesIncertaines.length > 0 && (
         <DonneesIncertaines donnees={data.donneesIncertaines} />
