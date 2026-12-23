@@ -42,6 +42,10 @@ const articleSchema = {
   datePublished: (data.datePublication ?? data.dateMiseAJour).toISOString(),
   dateModified: data.dateMiseAJour.toISOString(),
   author: auteurSchema(Astro.site!),
+  citation: data.sources.map((s) => {
+    const m = s.match(/^(.*?)\s*\((https:\/\/[^\s]+)\)$/);
+    return m ? { '@type': 'CreativeWork', name: m[1], url: m[2] } : { '@type': 'CreativeWork', name: s };
+  }),
   publisher: {
     '@type': 'Organization',
     name: 'Boussole Animale',
@@ -153,7 +157,7 @@ const faqSchema = data.faq && data.faq.length > 0
 
     <footer class="mt-6 border-t border-sable-300 pt-6 text-sm text-encre-700/80">
       <p>
-        Publié par <a href={AUTEUR.chemin} class="hover:text-terracotta-600" rel="author">{data.auteur}</a> · Mis à jour le {dateFormatee}
+        Publié par <a href={AUTEUR.chemin} class="hover:text-terracotta-600" rel="author">{data.auteur}</a> · Mis à jour le <time datetime={data.dateMiseAJour.toISOString().slice(0, 10)}>{dateFormatee}</time>
       </p>
       <Sources sources={data.sources} />
       <a href="/methodologie/" class="mt-2 inline-block hover:text-terracotta-600">
