@@ -205,6 +205,13 @@ const websiteSchema = {
           localStorage.setItem('theme', suivant);
         } catch (e) {}
       });
+
+      // ClientRouter remplace les attributs de <html> à chaque navigation : le
+      // thème est reporté sur la page suivante avant l'échange, sans flash.
+      document.addEventListener('astro:before-swap', (event) => {
+        const theme = document.documentElement.getAttribute('data-theme');
+        if (theme) event.newDocument.documentElement.setAttribute('data-theme', theme);
+      });
     </script>
 
     <script>

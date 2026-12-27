@@ -36,8 +36,10 @@ function extractInlineScriptHashes(html) {
   SCRIPT_TAG_RE.lastIndex = 0;
   while ((m = SCRIPT_TAG_RE.exec(html))) {
     const attrs = m[1];
-    const body = m[2].trim();
-    if (!body) continue;
+    // Le navigateur calcule l'empreinte du contenu exact, espaces et retours à
+    // la ligne compris : ne rien retirer avant de la calculer.
+    const body = m[2];
+    if (!body.trim()) continue;
     if (/\bsrc=/.test(attrs)) continue; // script externe, pas concerné par les hash
     // application/ld+json et application/json sont des blocs de données, pas
     // du script exécutable — la CSP script-src ne s'y applique pas (spec).
@@ -60,16 +62,6 @@ for (const f of files) {
   for (const h of extractInlineScriptHashes(html)) allHashes.add(h);
 }
 
-// Hash d'un script qu'Astro <ClientRouter /> (View Transitions) recrée
-// dynamiquement au chargement via createElement('script') — absent du HTML
-// statique généré, donc invisible au scan ci-dessus, mais vérifié stable sur
-// plusieurs rechargements (code interne d'Astro, pas du contenu variable).
-// À revérifier après toute mise à jour majeure d'Astro : si le hash change,
-// le site cassera silencieusement pour ce script précis (violation CSP
-// visible en console, testé avec scripts/serve-dist-with-headers.mjs +
-// l'onglet Console du navigateur — cf. CHECKLIST_PROD.md phase 1).
-const CLIENT_ROUTER_RUNTIME_HASH = "'sha256-eFej0pYgZ1hHPi/dKt50oi4YrA2MNRS+a6xW8YTNkH8='";
-
 // GA4 (Analytics.astro) n'est chargé côté client qu'après consentement
 // "audience" (CMP maison), mais le <script src="googletagmanager.com">
 // qu'il injecte reste soumis à la CSP comme n'importe quel script — il faut
@@ -82,7 +74,7 @@ const ga4ConnectSrc = [
   'https://*.analytics.google.com',
 ];
 
-const scriptSrc = ["'self'", ...allHashes, CLIENT_ROUTER_RUNTIME_HASH, ...ga4ScriptSrc].join(' ');
+const scriptSrc = ["'self'", ...allHashes, ...ga4ScriptSrc].join(' ');
 
 // style-src garde 'unsafe-inline' : l'effet "magnetic" du CTA principal
 // (Layout.astro) pose el.style.transform/transition en JS à chaque

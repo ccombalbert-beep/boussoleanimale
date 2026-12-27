@@ -219,7 +219,7 @@ export default function HubRaces({ races, espece }: Props) {
       )}
 
       {selection.length >= 2 && (
-        <div class="fixed inset-x-0 bottom-0 z-30 border-t border-sable-400 bg-sable-50 p-4 shadow-lg">
+        <div class="fixed inset-x-0 bottom-[var(--hauteur-bandeau,0px)] z-30 border-t border-sable-400 bg-sable-50 p-4 shadow-lg">
           <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4">
             <p class="text-sm font-medium text-encre-900">
               {selection.length} race{selection.length > 1 ? 's' : ''} sélectionnée{selection.length > 1 ? 's' : ''}
@@ -232,7 +232,7 @@ export default function HubRaces({ races, espece }: Props) {
               <button
                 type="button"
                 onClick={lancerComparaison}
-                class="border border-terracotta-500 bg-terracotta-500 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-terracotta-600 active:scale-[0.98]"
+                class="whitespace-nowrap border border-terracotta-500 bg-terracotta-500 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-terracotta-600 active:scale-[0.98]"
               >
                 Comparer →
               </button>
