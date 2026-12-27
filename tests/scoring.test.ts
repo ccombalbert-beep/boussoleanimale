@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { scoreChien, scoreChat } from '../src/lib/scoringEspace';
-import { scoreBudget, scoreExperience, scoreGlobal, scorePresence } from '../src/lib/scoringDiagnostic';
+import { scoreActivite, scoreBudget, scoreExperience, scoreGlobal, scorePresence } from '../src/lib/scoringDiagnostic';
 import { scoreRace } from '../src/lib/scoringQuiz';
 import { combinaisons, racesDiagnostic, racesQuiz } from './fixtures';
 
@@ -23,6 +23,7 @@ const reponsesDiagnostic = combinaisons({
   etage: ['rdc_ascenseur', 'sans_ascenseur'],
   budget: [null, 'bas', 'moyen', 'eleve', 'peu_importe'],
   presence: ['moins_4h', '4_8h', 'plus_8h'],
+  activite: ['faible', 'modere', 'eleve'],
   experience: ['debutant', 'confirme'],
 } as const);
 
@@ -70,7 +71,7 @@ describe('scoring espace vital', () => {
 });
 
 describe('scoring diagnostic unifié', () => {
-  const type = { budgetPeuImporte: { espece: 'chien', surface: 'grande', exterieur: 'jardin', etage: 'rdc_ascenseur', budget: 'peu_importe', presence: 'moins_4h', experience: 'confirme' } } as const;
+  const type = { budgetPeuImporte: { espece: 'chien', surface: 'grande', exterieur: 'jardin', etage: 'rdc_ascenseur', budget: 'peu_importe', presence: 'moins_4h', activite: 'eleve', experience: 'confirme' } } as const;
 
   it('budget: aucune contrainte', () => {
     expect(scoreBudget(racesDiagnostic[0], type.budgetPeuImporte).score).toBe(0);
@@ -80,6 +81,18 @@ describe('scoring diagnostic unifié', () => {
     const res = scorePresence(racesDiagnostic[0], { ...type.budgetPeuImporte, presence: 'plus_8h' });
     expect(res.ok).toBe(false);
     expect(res.score).toBe(-3);
+  });
+
+  it.each([
+    ['faible', 'faible', 2],
+    ['faible', 'eleve', -4],
+    ['faible', 'tres_eleve', -6],
+    ['modere', 'eleve', -2],
+    ['eleve', 'eleve', 2],
+    ['eleve', 'tres_eleve', 2],
+    ['eleve', 'faible', 0],
+  ] as const)('activité offerte %s, race %s : %i', (activite, niveauActivite, attendu) => {
+    expect(scoreActivite({ ...racesDiagnostic[0], niveauActivite }, { ...type.budgetPeuImporte, activite }).score).toBe(attendu);
   });
 
   it('expérience: débutant face à une race très active', () => {

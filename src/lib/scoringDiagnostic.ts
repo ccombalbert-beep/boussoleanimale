@@ -1,7 +1,7 @@
-import { BUDGET_ORDRE, NIVEAU_ORDRE, budgetRace, departager, type BudgetNiveau, type Espece, type Experience, type Surface } from './raceScoring';
+import { ACTIVITE_CIBLE, BUDGET_ORDRE, NIVEAU_ORDRE, budgetRace, departager, type Activite, type BudgetNiveau, type Espece, type Experience, type Surface } from './raceScoring';
 import { scoreChien, scoreChat, ecartLogement, type RaceEspaceItem, type Exterieur, type Etage } from './scoringEspace';
 
-// Diagnostic unifié : ajoute budget, présence quotidienne et expérience aux
+// Diagnostic unifié : ajoute budget, présence quotidienne, activité et expérience aux
 // critères d'espace déjà scorés par CalculateurEspaceVital.tsx (scoreChien /
 // scoreChat réutilisés tels quels, pas réécrits) — voir chantier 2 de
 // CHECKLIST_REPOSITIONNEMENT.md. Les calculateurs individuels et le
@@ -25,6 +25,7 @@ export interface Reponses {
   etage: Etage | null;
   budget: Budget | null;
   presence: Presence | null;
+  activite: Activite | null;
   experience: Experience | null;
 }
 
@@ -122,6 +123,21 @@ export function scorePresence(race: RaceDiagnosticItem, r: Reponses): Critere & 
   return { label: 'Présence quotidienne', ok: true, detail: 'Présence importante à la maison : convient à tous les niveaux d\'activité.', score: 1 };
 }
 
+// Sans ce critère, une race très active ne pouvait que perdre des points et un
+// visiteur peu disponible s'en voyait proposer. Même pas que le budget : 2 points
+// quand le besoin correspond, -2 par niveau qui manque au visiteur.
+export function scoreActivite(race: RaceDiagnosticItem, r: Reponses): Critere & { score: number } {
+  if (!r.activite) return { label: 'Activité', ok: true, detail: 'Temps d\'activité non indiqué.', score: 0 };
+  const manque = NIVEAU_ORDRE[race.niveauActivite] - ACTIVITE_CIBLE[r.activite];
+  if (Math.abs(manque) <= 0.5) {
+    return { label: 'Activité', ok: true, detail: 'Son besoin d\'activité correspond au temps que vous pouvez y consacrer.', score: 2 };
+  }
+  if (manque > 0) {
+    return { label: 'Activité', ok: false, detail: 'Elle demande plus d\'activité que le temps que vous pouvez y consacrer.', score: -2 * Math.floor(manque) };
+  }
+  return { label: 'Activité', ok: true, detail: 'Elle demande moins d\'activité que ce que vous pouvez offrir.', score: 0 };
+}
+
 export function scoreExperience(race: RaceDiagnosticItem, r: Reponses): Critere & { score: number } {
   if (r.experience === 'debutant' && race.niveauActivite === 'tres_eleve') {
     return {
@@ -148,12 +164,13 @@ export function scoreGlobal(race: RaceDiagnosticItem, r: Reponses): Resultat {
   };
   const budgetCritere = scoreBudget(race, r);
   const presenceCritere = scorePresence(race, r);
+  const activiteCritere = scoreActivite(race, r);
   const experienceCritere = scoreExperience(race, r);
 
   return {
     race,
-    score: espaceRes.score + budgetCritere.score + presenceCritere.score + experienceCritere.score,
-    criteres: [espaceCritere, budgetCritere, presenceCritere, experienceCritere],
+    score: espaceRes.score + budgetCritere.score + presenceCritere.score + activiteCritere.score + experienceCritere.score,
+    criteres: [espaceCritere, budgetCritere, presenceCritere, activiteCritere, experienceCritere],
   };
 }
 

@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`scoring diagnostic unifié > empreinte complète du score global 1`] = `"dda192f14387960a"`;
+exports[`scoring diagnostic unifié > empreinte complète du score global 1`] = `"b3a4552c9e52870d"`;
 
 exports[`scoring espace vital > empreinte complète chats 1`] = `"5239ed2d73993108"`;
 

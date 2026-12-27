@@ -67,7 +67,7 @@ const faq = [
   {
     question: 'Le score global cache-t-il des détails importants ?',
     reponse:
-      "Non : chaque race affiche le détail par critère (espace, budget, présence quotidienne, expérience requise), pas seulement un chiffre global. Un score correct peut cacher un seul critère problématique — c'est justement ce que le détail permet de repérer avant de se décider.",
+      "Non : chaque race affiche le détail par critère (espace, budget, présence quotidienne, activité, expérience requise), pas seulement un chiffre global. Un score correct peut cacher un seul critère problématique — c'est justement ce que le détail permet de repérer avant de se décider.",
   },
 ];
 
@@ -85,13 +85,13 @@ const appSchema = webApplicationSchema({
   nom: 'Diagnostic de compatibilité animal et mode de vie',
   url: 'https://boussoleanimale.fr/outils/diagnostic/',
   description:
-    "Croise logement, budget, temps de présence quotidien et expérience pour identifier les races de chien ou de chat compatibles, critère par critère.",
+    "Croise logement, budget, temps de présence quotidien, activité possible et expérience pour identifier les races de chien ou de chat compatibles, critère par critère.",
 });
 ---
 
 <Layout
   title="Diagnostic complet : quelle race pour mon mode de vie ?"
-  description="Croisez en une seule fois votre logement, votre budget, le temps de présence quotidien et votre expérience pour identifier les races de chien ou de chat vraiment compatibles."
+  description="Croisez votre logement, votre budget, votre présence, l'activité possible et votre expérience pour trouver les races de chien ou de chat compatibles."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appSchema)} is:inline />
@@ -99,7 +99,7 @@ const appSchema = webApplicationSchema({
     <p class="label text-terracotta-600">Diagnostic complet</p>
     <h1 class="mt-2 font-display text-3xl font-medium text-encre-900">Quelle race pour votre mode de vie, vraiment ?</h1>
     <p class="mt-3 text-encre-700">
-      7 questions pour croiser en une fois votre logement, votre budget, le temps de présence quotidien et votre
+      8 questions pour croiser en une fois votre logement, votre budget, le temps de présence quotidien, l'activité possible et votre
       expérience — sur {chiens.length} races de chien et {chats.length} races de chat, avec le détail de
       correspondance critère par critère, pas juste un score.
     </p>
@@ -113,9 +113,9 @@ const appSchema = webApplicationSchema({
     </p>
 
     <section class="mt-16" aria-labelledby="methode-titre">
-      <h2 id="methode-titre" class="mb-4 font-display text-2xl font-medium text-encre-900">Les quatre critères du diagnostic</h2>
+      <h2 id="methode-titre" class="mb-4 font-display text-2xl font-medium text-encre-900">Les cinq critères du diagnostic</h2>
       <p class="text-encre-700">
-        Chaque race est évaluée sur quatre critères distincts, affichés séparément dans les résultats pour qu'un bon
+        Chaque race est évaluée sur cinq critères distincts, affichés séparément dans les résultats pour qu'un bon
         score global ne masque pas un point bloquant :
       </p>
       <ul class="mt-4 list-disc space-y-2 pl-5 text-encre-700">
@@ -132,6 +132,10 @@ const appSchema = webApplicationSchema({
           <strong>Présence quotidienne.</strong> Le temps que l'animal passera seul. Un chat tolère mieux la solitude
           qu'un chien ; certaines races ont une anxiété de séparation documentée, un facteur distinct du niveau
           d'activité, traité en priorité.
+        </li>
+        <li>
+          <strong>Activité.</strong> Le temps que vous pouvez consacrer chaque jour aux sorties ou au jeu, comparé au
+          niveau d'activité de la race, d'après sa fiche.
         </li>
         <li>
           <strong>Expérience requise.</strong> Les races au niveau d'activité très élevé demandent une vraie

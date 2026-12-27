@@ -11,6 +11,12 @@ export type Espece = 'chien' | 'chat';
 export type Experience = 'debutant' | 'confirme';
 export const NIVEAU_ORDRE: Record<NiveauActivite, number> = { faible: 0, modere: 1, eleve: 2, tres_eleve: 3 };
 
+// Activité que le visiteur dit pouvoir offrir (quiz et diagnostic). « eleve »
+// couvre les races 'eleve' comme 'tres_eleve' du catalogue, d'où une cible à 2.5,
+// à mi-chemin entre les deux niveaux.
+export type Activite = 'faible' | 'modere' | 'eleve';
+export const ACTIVITE_CIBLE: Record<Activite, number> = { faible: 0, modere: 1, eleve: 2.5 };
+
 export type TailleChien = 'petit' | 'moyen' | 'grand';
 export const TAILLE_ORDRE: Record<TailleChien, number> = { petit: 0, moyen: 1, grand: 2 };
 

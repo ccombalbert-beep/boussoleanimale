@@ -1,7 +1,6 @@
-import { NIVEAU_ORDRE, TAILLE_ORDRE, tailleChien, BUDGET_ORDRE, budgetRace, type Aboiement, type Experience, type NiveauActivite, type TailleChien, type BudgetNiveau } from './raceScoring';
+import { ACTIVITE_CIBLE, NIVEAU_ORDRE, TAILLE_ORDRE, tailleChien, BUDGET_ORDRE, budgetRace, type Aboiement, type Activite, type Experience, type NiveauActivite, type TailleChien, type BudgetNiveau } from './raceScoring';
 
 type Logement = 'appartement' | 'maison_jardin';
-type Activite = 'faible' | 'modere' | 'eleve';
 type ToleranceAboiement = 'faible' | 'peu_importe';
 type Taille = TailleChien | 'peu_importe';
 type Budget = BudgetNiveau | 'peu_importe';
@@ -33,11 +32,6 @@ export interface RaceQuizItem {
   coutMensuelMin: number;
   coutMensuelMax: number;
 }
-
-// La réponse "eleve" du quiz ("plus d'1h30, activement") doit couvrir aussi
-// bien les races 'eleve' que 'tres_eleve' du catalogue — d'où une cible à
-// 2.5 plutôt que 2, à mi-chemin entre les deux niveaux réels.
-const NIVEAU_CIBLE: Record<Activite, number> = { faible: 0, modere: 1, eleve: 2.5 };
 
 interface Raison {
   texte: string;
@@ -94,7 +88,7 @@ export function scoreRace(race: RaceQuizItem, r: Reponses): ScoreResultat {
   }
 
   if (r.activite) {
-    const distance = Math.abs(NIVEAU_ORDRE[race.niveauActivite] - NIVEAU_CIBLE[r.activite]);
+    const distance = Math.abs(NIVEAU_ORDRE[race.niveauActivite] - ACTIVITE_CIBLE[r.activite]);
     const gain = Math.max(0, 3 - distance);
     score += gain;
     if (distance <= 0.5) {
