@@ -1,5 +1,6 @@
 [build]
-  command = "npm run build"
+  # Un lien interne cassé arrête la mise en ligne : la version précédente reste.
+  command = "npm run build && npm run audit:links"
   publish = "dist"
 
 # Les en-têtes HTTP (CSP, cache, sécurité) sont générés automatiquement dans

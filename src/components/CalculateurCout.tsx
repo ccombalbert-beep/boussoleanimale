@@ -1,31 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { trackEvent } from '../lib/analytics';
-
-type Taille = 'petit' | 'moyen' | 'grand';
-type Gamme = 'standard' | 'premium';
-
-const ALIMENTATION: Record<Taille, Record<Gamme, number>> = {
-  petit: { standard: 25, premium: 45 },
-  moyen: { standard: 40, premium: 70 },
-  grand: { standard: 60, premium: 110 },
-};
-
-// Antiparasitaires, vermifuges et provision santé courante — les doses et la
-// plupart des actes vétérinaires courants se calculent au poids (voir notre
-// guide sur le budget d'un chien), donc ce forfait doit varier avec le
-// gabarit comme le fait déjà le coût de l'assurance ci-dessous. Corrigé
-// suite à un audit de cohérence (15/09/2026) : un montant fixe de 25 €
-// contredisait ce que le site explique lui-même dans sa FAQ budget.
-const HYGIENE_VETERINAIRE_BASE: Record<Taille, number> = {
-  petit: 18,
-  moyen: 25,
-  grand: 32,
-};
+import { ASSURANCE_FORMULE, coutChien, type Formule, type Gamme, type TailleCout } from '../lib/calculs';
 
 // Exemples de fiches par gabarit, pour lier ce calculateur aux races
 // concernées plutôt qu'au seul hub générique.
-const RACES_PAR_TAILLE: Record<Taille, { slug: string; nom: string }[]> = {
+const RACES_PAR_TAILLE: Record<TailleCout, { slug: string; nom: string }[]> = {
   petit: [
     { slug: 'chihuahua', nom: 'Chihuahua' },
     { slug: 'cavalier-king-charles', nom: 'Cavalier King Charles' },
@@ -40,10 +20,6 @@ const RACES_PAR_TAILLE: Record<Taille, { slug: string; nom: string }[]> = {
   ],
 };
 
-// Prix mensuel moyen d'une assurance santé chien selon la formule, d'après le
-// baromètre du comparateur lecomparateurassurance.com (mars 2026, 4 996 primes).
-type Formule = 'economique' | 'intermediaire' | 'premium';
-const ASSURANCE_FORMULE: Record<Formule, number> = { economique: 12, intermediaire: 28, premium: 44 };
 const FORMULE_LIBELLE: Record<Formule, string> = {
   economique: 'Économique (environ 12 €)',
   intermediaire: 'Intermédiaire (environ 28 €)',
@@ -51,20 +27,16 @@ const FORMULE_LIBELLE: Record<Formule, string> = {
 };
 
 export default function CalculateurCout() {
-  const [taille, setTaille] = useState<Taille>('moyen');
+  const [taille, setTaille] = useState<TailleCout>('moyen');
   const [gamme, setGamme] = useState<Gamme>('standard');
   const [assurance, setAssurance] = useState(false);
   const [formule, setFormule] = useState<Formule>('intermediaire');
   const [toilettage, setToilettage] = useState(false);
 
-  const detail = useMemo(() => {
-    const alimentation = ALIMENTATION[taille][gamme];
-    const hygieneVeterinaireBase = HYGIENE_VETERINAIRE_BASE[taille];
-    const assuranceCout = assurance ? ASSURANCE_FORMULE[formule] : 0;
-    const toilettageCout = toilettage ? 40 : 0;
-    const total = alimentation + hygieneVeterinaireBase + assuranceCout + toilettageCout;
-    return { alimentation, hygieneVeterinaireBase, assuranceCout, toilettageCout, total };
-  }, [taille, gamme, assurance, formule, toilettage]);
+  const detail = useMemo(
+    () => coutChien({ taille, gamme, assurance, formule, toilettage }),
+    [taille, gamme, assurance, formule, toilettage]
+  );
 
   const totalAnime = useAnimatedNumber(detail.total);
 
@@ -82,7 +54,7 @@ export default function CalculateurCout() {
         <fieldset class="m-0 min-w-0 border-0 p-0">
           <legend class="mb-2 block text-sm font-medium text-encre-900">Taille du chien</legend>
           <div class="flex gap-2">
-            {(['petit', 'moyen', 'grand'] as Taille[]).map((t) => (
+            {(['petit', 'moyen', 'grand'] as TailleCout[]).map((t) => (
               <button
                 key={t}
                 type="button"

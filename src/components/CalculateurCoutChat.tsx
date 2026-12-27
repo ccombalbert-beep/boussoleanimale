@@ -1,19 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { trackEvent } from '../lib/analytics';
-
-type Gamme = 'standard' | 'premium';
-type Litiere = 'standard' | 'agglomerante';
-
-const ALIMENTATION: Record<Gamme, number> = {
-  standard: 20,
-  premium: 40,
-};
-
-const LITIERE: Record<Litiere, number> = {
-  standard: 12,
-  agglomerante: 20,
-};
+import { coutChat, type Gamme, type Litiere } from '../lib/calculs';
 
 export default function CalculateurCoutChat() {
   const [gamme, setGamme] = useState<Gamme>('standard');
@@ -21,18 +9,10 @@ export default function CalculateurCoutChat() {
   const [assurance, setAssurance] = useState(false);
   const [exterieur, setExterieur] = useState(false);
 
-  const detail = useMemo(() => {
-    const alimentation = ALIMENTATION[gamme];
-    const litiereCout = LITIERE[litiere];
-    const santeBase = 15; // antiparasitaires, provision santé courante
-    const assuranceCout = assurance ? 20 : 0;
-    // Un chat sortant est globalement moins exposé aux accidents domestiques
-    // mais plus aux parasites, bagarres et maladies infectieuses transmissibles :
-    // le suivi vétérinaire de base est en pratique un peu plus sollicité.
-    const exterieurCout = exterieur ? 8 : 0;
-    const total = alimentation + litiereCout + santeBase + assuranceCout + exterieurCout;
-    return { alimentation, litiereCout, santeBase, assuranceCout, exterieurCout, total };
-  }, [gamme, litiere, assurance, exterieur]);
+  const detail = useMemo(
+    () => coutChat({ gamme, litiere, assurance, exterieur }),
+    [gamme, litiere, assurance, exterieur]
+  );
 
   const totalAnime = useAnimatedNumber(detail.total);
 

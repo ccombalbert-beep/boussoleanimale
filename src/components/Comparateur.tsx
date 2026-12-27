@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
 import { palierPrixAchat } from '../lib/budget';
+import { adresseComparateur, lireSelection, type SelectionComparateur } from '../lib/comparateur';
 import type { Aboiement, NiveauActivite } from '../lib/raceScoring';
 
 export interface CompareItem {
@@ -44,21 +45,14 @@ const ABOIEMENT_LABEL: Record<Aboiement, string> = {
   frequent: 'Fréquent',
 };
 
-function lireSelectionDepuisUrl(): { espece: 'chien' | 'chat'; slugs: string[] } | null {
-  const params = new URLSearchParams(window.location.search);
-  const especes = params.get('especes');
-  const races = params.get('races');
-  if ((especes !== 'chien' && especes !== 'chat') || !races) return null;
-  const slugs = races.split(',').filter(Boolean);
-  if (slugs.length < 2) return null;
-  return { espece: especes, slugs };
-}
-
 export default function Comparateur({ chiens, chats }: Props) {
-  const [selection, setSelection] = useState<{ espece: 'chien' | 'chat'; slugs: string[] } | null>(null);
+  const [selection, setSelection] = useState<SelectionComparateur | null>(null);
 
   useEffect(() => {
-    const initiale = lireSelectionDepuisUrl();
+    const initiale = lireSelection(window.location.search, {
+      chien: chiens.map((r) => r.slug),
+      chat: chats.map((r) => r.slug),
+    });
     setSelection(initiale);
     if (initiale) {
       trackEvent('comparateur_vue', { espece: initiale.espece, races: initiale.slugs });
@@ -74,15 +68,16 @@ export default function Comparateur({ chiens, chats }: Props) {
   function retirer(slug: string) {
     if (!selection) return;
     const slugs = selection.slugs.filter((s) => s !== slug);
+    // L'état de l'historique appartient à ClientRouter : l'effacer rendait le
+    // bouton Retour sans effet. On le conserve en changeant seulement l'adresse.
     if (slugs.length < 2) {
       setSelection(null);
-      window.history.replaceState(null, '', '/comparateur/');
+      window.history.replaceState(window.history.state, '', '/comparateur/');
       return;
     }
     const nouvelle = { ...selection, slugs };
     setSelection(nouvelle);
-    const params = new URLSearchParams({ especes: nouvelle.espece, races: slugs.join(',') });
-    window.history.replaceState(null, '', `/comparateur/?${params.toString()}`);
+    window.history.replaceState(window.history.state, '', adresseComparateur(nouvelle));
   }
 
   if (!selection || items.length < 2) {

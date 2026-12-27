@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import BoutonFavori from './BoutonFavori';
 import { trackEvent } from '../lib/analytics';
+import { adresseComparateur, MAX_COMPARAISON } from '../lib/comparateur';
 
 import type { Aboiement, NiveauActivite } from '../lib/raceScoring';
 
@@ -47,7 +48,6 @@ export default function HubRaces({ races, espece }: Props) {
   // comparer 2-3 races est une tâche ponctuelle, pas un état à retrouver
   // d'une visite à l'autre comme les favoris.
   const [selection, setSelection] = useState<string[]>([]);
-  const MAX_COMPARAISON = 3;
 
   function basculerSelection(slug: string) {
     setSelection((prev) => {
@@ -59,8 +59,7 @@ export default function HubRaces({ races, espece }: Props) {
 
   function lancerComparaison() {
     trackEvent('comparateur_lance', { espece, races: selection });
-    const params = new URLSearchParams({ especes: espece, races: selection.join(',') });
-    window.location.href = `/comparateur/?${params.toString()}`;
+    window.location.href = adresseComparateur({ espece, slugs: selection });
   }
 
   const rechercheNormalisee = normaliser(recherche.trim());

@@ -72,7 +72,7 @@ let planMisAJour = plan.replace(
 );
 planMisAJour = planMisAJour.replace(
   /\*\*Statut : .*\*\*/,
-  `**Statut : ${nbPublies}/13 publiés (dernier en date : semaine ${derniereSemaine}, ${aujourdHui})**`
+  `**Statut : ${nbPublies}/${calendrier.length} publiés (dernier en date : semaine ${derniereSemaine}, ${aujourdHui})**`
 );
 writeFileSync(PLAN_PATH, planMisAJour);
 
@@ -80,4 +80,4 @@ for (const guide of aPublier) {
   console.log(`✓ Publié : src/content/guides/${guide.slug}.mdx (semaine ${guide.semaine})`);
   console.log(`  Titre : ${guide.sujet}`);
 }
-console.log(`  ${nbPublies}/13 guides publiés au total.`);
+console.log(`  ${nbPublies}/${calendrier.length} guides publiés au total.`);

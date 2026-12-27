@@ -6,10 +6,14 @@
 // où elle l'est (écoute de l'événement "consentement:maj" du bandeau) —
 // jamais avant, comme documenté dans consentement.ts. Voir generate-csp.mjs
 // pour l'autorisation CSP correspondante (googletagmanager.com).
+// tests/analytics.test.ts exécute ce script et vérifie qu'il suit la même règle
+// que consentement.ts.
+import { VERSION_CONSENTEMENT } from '../lib/consentement';
+
 const mesureId = 'G-M7EZ0R77JB';
 ---
 
-<script define:vars={{ mesureId }} is:inline>
+<script define:vars={{ mesureId, versionConsentement: VERSION_CONSENTEMENT }} is:inline>
   (function () {
     var CLE_CONSENTEMENT = 'consentement-cookies';
     var CLE_EXCLUSION = 'exclusion-analytics';
@@ -42,7 +46,14 @@ const mesureId = 'G-M7EZ0R77JB';
         var brut = localStorage.getItem(CLE_CONSENTEMENT);
         if (!brut) return false;
         var valeur = JSON.parse(brut);
-        return !!valeur && valeur.audience === true && Date.now() - Date.parse(valeur.date) < 183 * 24 * 60 * 60 * 1000;
+        return (
+          !!valeur &&
+          valeur.necessaire === true &&
+          valeur.audience === true &&
+          typeof valeur.publicite === 'boolean' &&
+          valeur.version === versionConsentement &&
+          Date.now() - Date.parse(valeur.date) < 183 * 24 * 60 * 60 * 1000
+        );
       } catch (e) {
         return false;
       }

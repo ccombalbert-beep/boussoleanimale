@@ -6,6 +6,8 @@
 // servi.
 //
 // Usage : node scripts/audit-internal-links.mjs
+// Sort en erreur au moindre lien cassé (les pages orphelines sont seulement
+// signalées) : la vérification GitHub et la mise en ligne Netlify s'arrêtent.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -79,3 +81,5 @@ for (const o of orphans) console.log(`  - ${o}`);
 if (brokenLinks.length === 0 && orphans.length === 0) {
   console.log('\n✓ Maillage interne propre : aucun lien cassé, aucune fiche/guide orphelin.');
 }
+
+if (brokenLinks.length > 0) process.exitCode = 1;
