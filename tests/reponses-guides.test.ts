@@ -62,7 +62,7 @@ describe('réponse courte des guides', () => {
     ['chiens/caniche', 'sans mue saisonnière'],
     ['chiens/yorkshire-terrier', 'sans sous-poil'],
     ['chiens/basenji', 'sans sous-poil épais'],
-    ['chats/ragdoll', 'se relâche complètement'],
+    ['chats/ragdoll', 'tolérant à la manipulation'],
     ['chats/siamois', 'vocal'],
     ['chats/sacre-de-birmanie', 's\'attache facilement'],
     ['chats/maine-coon', 'y compris avec les chiens'],

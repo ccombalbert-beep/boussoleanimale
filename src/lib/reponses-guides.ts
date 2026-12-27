@@ -251,7 +251,7 @@ export const REPONSES: Record<string, (c: Catalogue) => Morceau[]> = {
       ...liste(rares),
       '. Attention : le ',
       lien(c.race('chien', 'husky-siberien')),
-      ' n’aboie presque jamais, mais il hurle.',
+      ' aboie peu, mais il est réputé hurler.',
     ];
   },
 
