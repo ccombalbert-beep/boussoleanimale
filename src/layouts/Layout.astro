@@ -12,6 +12,7 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import newsreaderLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
 import { tronquerPourMeta } from '../lib/seo';
+import { DESCRIPTIONS_COURTES } from '../lib/descriptions';
 import { auteurSchema } from '../lib/auteur';
 
 interface Props {
@@ -20,7 +21,11 @@ interface Props {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  imageAlt?: string;
+  type?: 'website' | 'article';
   noindex?: boolean;
+  /** Faux pour la page 404, qui n'a pas d'adresse propre à annoncer. */
+  adresse?: boolean;
 }
 
 const {
@@ -29,8 +34,12 @@ const {
   image = '/images/og-default.jpg',
   imageWidth = 1200,
   imageHeight = 630,
+  imageAlt = 'Boussole Animale, le guide indépendant des chiens et des chats : un chien noir et blanc au bord de l’eau.',
+  type = 'website',
   noindex = false,
+  adresse = true,
 } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
 const siteName = 'Boussole Animale';
 // Au-delà de ~60 caractères Google tronque le titre : si le suffixe de marque
 // le fait dépasser, on le retire plutôt que de laisser couper la fin utile.
@@ -45,7 +54,7 @@ const absoluteImage = new URL(image, Astro.site);
 // pas pour la largeur d'une balise meta — jusqu'à 200 caractères, alors que
 // Google tronque autour de 155. On garde le texte long sur la page, on
 // n'en réduit qu'un aperçu pour les balises meta/OG/Twitter.
-const metaDescription = tronquerPourMeta(description);
+const metaDescription = tronquerPourMeta(DESCRIPTIONS_COURTES[Astro.url.pathname] ?? description);
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -89,20 +98,23 @@ const websiteSchema = {
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {adresse && <link rel="canonical" href={url} />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {adresse && <meta property="og:url" content={url} />}
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:image:width" content={String(imageWidth)} />
     <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={absoluteImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} is:inline />
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
@@ -182,7 +194,7 @@ const websiteSchema = {
           </button>
         </div>
         <p class="mt-6 text-encre-700/80">
-          © {new Date().getFullYear()} Boussole Animale — Guide indépendant des races de chiens et de chats.
+          © <span data-annee>{new Date().getFullYear()}</span> Boussole Animale — Guide indépendant des races de chiens et de chats.
         </p>
       </div>
     </footer>
@@ -211,6 +223,13 @@ const websiteSchema = {
       document.addEventListener('astro:before-swap', (event) => {
         const theme = document.documentElement.getAttribute('data-theme');
         if (theme) event.newDocument.documentElement.setAttribute('data-theme', theme);
+      });
+
+      // L'année du pied de page est figée au dernier déploiement : on la remet à
+      // jour chez le visiteur, à chaque page.
+      document.addEventListener('astro:page-load', () => {
+        const annee = document.querySelector('[data-annee]');
+        if (annee) annee.textContent = String(new Date().getFullYear());
       });
     </script>
 

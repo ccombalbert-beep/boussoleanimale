@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 ---
 
 <Layout title="Mentions légales" description="Mentions légales de Boussole Animale.">
   <div class="mx-auto max-w-2xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Mentions légales' }]} />
     <h1 class="font-display text-3xl font-medium text-encre-900">Mentions légales</h1>
     <p class="mt-2 text-sm text-encre-700/80">Dernière mise à jour : 13 septembre 2026</p>
 

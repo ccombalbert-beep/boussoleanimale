@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 ---
 
 <Layout
@@ -7,6 +8,7 @@ import Layout from '../layouts/Layout.astro';
   description="Comment Boussole Animale recherche, rédige et met à jour ses fiches race : sources, processus de vérification et politique éditoriale."
 >
   <div class="mx-auto max-w-2xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Méthodologie' }]} />
     <h1 class="font-display text-3xl font-medium text-encre-900">Notre méthodologie</h1>
 
     <div class="prose-race mt-8">

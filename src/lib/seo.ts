@@ -1,3 +1,9 @@
+/** Format des aperçus de partage (1200×630), sans jamais agrandir une photo plus petite. */
+export function dimensionsPartage(largeur: number, hauteur: number) {
+  const width = Math.floor(Math.min(1200, largeur, (hauteur * 1200) / 630));
+  return { width, height: Math.round((width * 630) / 1200) };
+}
+
 /**
  * Réduit un texte éditorial (souvent pensé pour l'intro de page, jusqu'à
  * 200 caractères) à une longueur adaptée à une balise meta description

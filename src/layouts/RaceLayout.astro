@@ -4,6 +4,7 @@ import DonneesIncertaines from "../components/DonneesIncertaines.astro";
 import { Image, getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
+import { dimensionsPartage } from '../lib/seo';
 import { AUTEUR, auteurSchema } from '../lib/auteur';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompassMark from '../components/CompassMark.astro';
@@ -19,13 +20,13 @@ interface Props {
 
 const { data, espece, headings, slug } = Astro.props;
 
-// Image Open Graph dédiée (1200x630, recadrée) plutôt que le fichier source
+// Image Open Graph dédiée (format 1200x630, recadrée) plutôt que le fichier source
 // brut — évite d'exposer un JPEG non redimensionné (parfois plusieurs Mo)
 // comme og:image, et garde des dimensions meta exactes.
+const formatPartage = dimensionsPartage(data.image.width, data.image.height);
 const ogImage = await getImage({
   src: data.image,
-  width: 1200,
-  height: 630,
+  ...formatPartage,
   position: data.imagePosition ?? 'center',
   format: 'jpg',
 });
@@ -157,7 +158,7 @@ const articleSchema = {
 const titreSEO = `${data.nom} : caractère, prix, santé`;
 ---
 
-<Layout title={titreSEO} description={data.resume} image={ogImage.src} imageWidth={1200} imageHeight={630}>
+<Layout title={titreSEO} description={data.resume} image={ogImage.src} imageWidth={formatPartage.width} imageHeight={formatPartage.height} imageAlt={data.imageAlt} type="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} is:inline />
 
