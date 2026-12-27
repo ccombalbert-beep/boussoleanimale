@@ -1,42 +1,22 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { trackEvent } from '../lib/analytics';
+import { ageHumain, type TailleAge } from '../lib/calculs';
 import type { Espece } from '../lib/raceScoring';
 
-type TailleChien = 'petit' | 'moyen' | 'grand' | 'geant';
-
-// Barème indicatif (il n'existe pas de formule officielle) :
-// 1 an = 15 ans humains, 2 ans = 24 ans humains, puis un rythme annuel qui
-// varie selon le gabarit pour les chiens (les grandes races vieillissent
-// plus vite après leur maturité), et fixe pour les chats.
-const RYTHME_ANNUEL_CHIEN: Record<TailleChien, number> = {
-  petit: 4,
-  moyen: 5,
-  grand: 6,
-  geant: 7,
-};
-const RYTHME_ANNUEL_CHAT = 4;
-
-const TAILLE_LABELS: Record<TailleChien, { label: string; sousTitre: string }> = {
+const TAILLE_LABELS: Record<TailleAge, { label: string; sousTitre: string }> = {
   petit: { label: 'Petit', sousTitre: '< 9 kg' },
   moyen: { label: 'Moyen', sousTitre: '9 à 23 kg' },
   grand: { label: 'Grand', sousTitre: '23 à 40 kg' },
   geant: { label: 'Géant', sousTitre: '> 40 kg' },
 };
 
-function ageHumain(ageAnimal: number, rythmeAnnuel: number): number {
-  if (ageAnimal <= 0) return 0;
-  if (ageAnimal === 1) return 15;
-  return Math.round(24 + (ageAnimal - 2) * rythmeAnnuel);
-}
-
 export default function CalculateurAge() {
   const [espece, setEspece] = useState<Espece>('chien');
-  const [taille, setTaille] = useState<TailleChien>('moyen');
+  const [taille, setTaille] = useState<TailleAge>('moyen');
   const [age, setAge] = useState(3);
 
-  const rythme = espece === 'chien' ? RYTHME_ANNUEL_CHIEN[taille] : RYTHME_ANNUEL_CHAT;
-  const resultat = useMemo(() => ageHumain(age, rythme), [age, rythme]);
+  const resultat = useMemo(() => ageHumain(espece, taille, age), [espece, taille, age]);
   const resultatAnime = useAnimatedNumber(resultat);
 
   const maxAge = espece === 'chien' ? 18 : 22;
@@ -78,7 +58,7 @@ export default function CalculateurAge() {
         <fieldset class="m-0 min-w-0 border-0 p-0">
           <legend class="mb-2 block text-sm font-medium text-encre-900">Gabarit adulte du chien</legend>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {(Object.keys(TAILLE_LABELS) as TailleChien[]).map((t) => (
+            {(Object.keys(TAILLE_LABELS) as TailleAge[]).map((t) => (
               <button
                 key={t}
                 type="button"
