@@ -26,8 +26,8 @@ const lier = (s: string) => {
     {donnees.map((d) => (
       <div>
         <dt class="font-medium text-encre-900">
-          {d.champ} : {d.valeur}
-          <span class="ml-1 text-xs font-normal uppercase tracking-wide text-encre-700/80">
+          {d.champ} : {d.valeur}{' '}
+          <span class="text-xs font-normal uppercase tracking-wide text-encre-700/80">
             {d.niveau === 'estimation' ? 'estimation éditoriale' : 'source partielle'}
           </span>
         </dt>

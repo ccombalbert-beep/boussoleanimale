@@ -31,6 +31,8 @@ const ogImage = await getImage({
 });
 
 const [chiensPublies, chatsPublies] = await Promise.all([getCollection('chiens'), getCollection('chats')]);
+// Nom affiché avec ses accents (« Européen »), pas reconstruit depuis l'adresse.
+const nomParSlug = new Map([...chiensPublies, ...chatsPublies].map((entry) => [entry.id, entry.data.nom]));
 const collectionEspece = espece === 'chien' ? chiensPublies : chatsPublies;
 
 // Une race "similaire" n'est linkée que si sa fiche est déjà publiée,
@@ -341,7 +343,7 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
       </div>
       <p class="mt-4 text-sm text-white/80">
         Ordres de grandeur : estimation éditoriale de décembre 2026, pas un barème officiel. Les prix réels varient
-        selon l'élevage, la lignée et la région et peuvent sortir de ces repères.
+        selon l'élevage, la lignée et la région et peuvent sortir de ces repères.{' '}
         <a href="/methodologie/#budgets" class="underline hover:text-white">Comment nous les établissons</a>.
       </p>
       <a
@@ -376,7 +378,7 @@ const titreSEO = `${data.nom} : caractère, prix, santé`;
               href={`/${especeCible === 'chien' ? 'chiens' : 'chats'}/races/${slug}/`}
               class="border border-sable-400 px-4 py-2 text-sm font-medium hover:border-terracotta-400 hover:text-terracotta-600"
             >
-              {slug.replace(/-/g, ' ')}
+              {nomParSlug.get(slug)}
             </a>
           ))}
         </div>
