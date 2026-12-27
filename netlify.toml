@@ -8,3 +8,8 @@
 # package.json) — la CSP dépend du contenu réel du build (hash des scripts
 # inline), donc elle ne peut pas être figée ici sans risquer de désynchroniser
 # la policy du site effectivement servi. Voir CHECKLIST_PROD.md, phase 1.
+
+# Signale à Bing (IndexNow) les pages modifiées, après la mise en ligne.
+# Sans effet sur les aperçus de pull request.
+[[plugins]]
+  package = "/plugins/indexnow"
