@@ -63,6 +63,23 @@ const QUESTIONS = [
     ],
   },
   {
+    key: 'activite' as const,
+    label: "Combien de temps pouvez-vous consacrer chaque jour à son activité ?",
+    options: [
+      { value: 'faible', label: 'Moins de 30 minutes' },
+      { value: 'modere', label: '30 minutes à 1h30' },
+      { value: 'eleve', label: "Plus d'1h30, activement" },
+    ],
+    chat: {
+      label: "Combien de temps pouvez-vous jouer avec lui chaque jour ?",
+      options: [
+        { value: 'faible', label: 'Quelques minutes' },
+        { value: 'modere', label: 'Une ou deux séances de jeu' },
+        { value: 'eleve', label: 'Beaucoup : plusieurs séances actives' },
+      ],
+    },
+  },
+  {
     key: 'experience' as const,
     label: 'Avez-vous déjà eu ce type d\'animal ?',
     options: [
@@ -84,6 +101,7 @@ export default function DiagnosticUnifie({ races }: Props) {
     etage: null,
     budget: null,
     presence: null,
+    activite: null,
     experience: null,
   });
   const [termine, setTermine] = useState(false);
@@ -137,7 +155,7 @@ export default function DiagnosticUnifie({ races }: Props) {
   }
 
   function recommencer() {
-    setReponses({ espece: null, surface: null, exterieur: null, etage: null, budget: null, presence: null, experience: null });
+    setReponses({ espece: null, surface: null, exterieur: null, etage: null, budget: null, presence: null, activite: null, experience: null });
     setStep(0);
     setTermine(false);
   }
@@ -206,16 +224,18 @@ export default function DiagnosticUnifie({ races }: Props) {
     );
   } else {
     const q = QUESTIONS[step];
+    // Certaines questions se formulent autrement pour un chat.
+    const { label, options } = (reponses.espece === 'chat' && q.chat) || q;
     contenu = (
       <div>
         <p class="mb-2 text-sm text-encre-700/80">
           Question {step + 1} / {totalSteps}
         </p>
         <h2 ref={titreRef} tabIndex={-1} class="mb-6 font-display text-xl font-medium text-encre-900">
-          {q.label}
+          {label}
         </h2>
         <div class="space-y-3">
-          {q.options.map((opt) => (
+          {options.map((opt) => (
             <button
               key={opt.value}
               type="button"
