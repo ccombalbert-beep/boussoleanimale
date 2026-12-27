@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
+import ProchaineEtape from './ProchaineEtape';
 import { notesSante } from '../lib/raceScoring';
 import { scoreGlobal, comparerResultats, type Reponses, type RaceDiagnosticItem } from '../lib/scoringDiagnostic';
 
@@ -205,6 +206,7 @@ export default function DiagnosticUnifie({ races }: Props) {
               )}
               <a
                 href={`/${res.race.espece === 'chien' ? 'chiens' : 'chats'}/races/${res.race.slug}/`}
+                onClick={() => trackEvent('resultat_clic_fiche', { calculator: 'diagnostic_unifie' })}
                 class="mt-4 inline-block text-sm font-medium text-encre-900 hover:text-terracotta-600"
               >
                 Voir la fiche complète →
@@ -213,6 +215,7 @@ export default function DiagnosticUnifie({ races }: Props) {
             );
           })}
         </div>
+        <ProchaineEtape depuis="diagnostic_unifie" cible={reponses.espece === 'chat' ? 'budget_chat' : 'budget_chien'} />
         <button
           type="button"
           onClick={recommencer}
