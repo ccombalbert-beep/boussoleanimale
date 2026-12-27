@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ETAPES } from '../src/components/ProchaineEtape';
+import { trackEvent } from '../src/lib/analytics';
 import { consentementDonne, VERSION_CONSENTEMENT } from '../src/lib/consentement';
 
 // Le script d'Analytics.astro est exécuté tel qu'il part en ligne, dans un faux
@@ -93,5 +95,29 @@ describe('déclenchement de Google Analytics', () => {
     expect(visiter({ stocke: choix(), recherche: '?stats=off', stockage }).charges).toHaveLength(0);
     expect(visiter({ stockage }).charges).toHaveLength(0);
     expect(visiter({ recherche: '?stats=on', stockage }).charges).toHaveLength(1);
+  });
+});
+
+describe('clics sous les résultats des outils', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('ne mesure rien tant que Google Analytics n’est pas chargé', () => {
+    const window: Record<string, unknown> = {};
+    vi.stubGlobal('window', window);
+    trackEvent('resultat_clic_outil', { calculator: 'quiz', cible: 'espace_vital' });
+    // Rien n’est gardé en attente pour un accord donné plus tard.
+    expect(window).toEqual({});
+  });
+
+  it('transmet le clic une fois Google Analytics chargé', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('window', { gtag });
+    trackEvent('resultat_clic_fiche', { calculator: 'quiz' });
+    expect(gtag).toHaveBeenCalledWith('event', 'resultat_clic_fiche', { calculator: 'quiz' });
+  });
+
+  // Ces liens n’apparaissent qu’après un résultat : l’audit des liens ne les voit pas.
+  it.each(Object.values(ETAPES))('l’étape suivante $href mène à une page existante', ({ href }) => {
+    expect(existsSync(new URL(`../src/pages${href.replace(/\/$/, '')}.astro`, import.meta.url))).toBe(true);
   });
 });

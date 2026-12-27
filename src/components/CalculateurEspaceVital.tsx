@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
+import ProchaineEtape from './ProchaineEtape';
 import { departager, notesSante } from '../lib/raceScoring';
 import { scoreChien, scoreChat, ecartLogement, type RaceEspaceItem, type Reponses } from '../lib/scoringEspace';
 
@@ -153,6 +154,7 @@ export default function CalculateurEspaceVital({ races }: Props) {
               )}
               <a
                 href={`/${res.race.espece === 'chien' ? 'chiens' : 'chats'}/races/${res.race.slug}/`}
+                onClick={() => trackEvent('resultat_clic_fiche', { calculator: 'espace_vital' })}
                 class="mt-4 inline-block text-sm font-medium text-encre-900 hover:text-terracotta-600"
               >
                 Voir la fiche complète →
@@ -161,6 +163,7 @@ export default function CalculateurEspaceVital({ races }: Props) {
             );
           })}
         </div>
+        <ProchaineEtape depuis="espace_vital" cible={reponses.espece === 'chat' ? 'budget_chat' : 'budget_chien'} />
         <button
           type="button"
           onClick={recommencer}

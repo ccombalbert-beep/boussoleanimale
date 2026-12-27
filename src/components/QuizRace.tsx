@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackEvent } from '../lib/analytics';
+import ProchaineEtape from './ProchaineEtape';
 import { departager } from '../lib/raceScoring';
 import { scoreRace, type Reponses, type RaceQuizItem } from '../lib/scoringQuiz';
 
@@ -180,6 +181,7 @@ export default function QuizRace({ races }: Props) {
               </ul>
               <a
                 href={`/chiens/races/${res.race.slug}/`}
+                onClick={() => trackEvent('resultat_clic_fiche', { calculator: 'quiz' })}
                 class="mt-4 inline-block text-sm font-medium text-encre-900 hover:text-terracotta-600"
               >
                 Voir la fiche complète →
@@ -187,6 +189,7 @@ export default function QuizRace({ races }: Props) {
             </div>
           ))}
         </div>
+        <ProchaineEtape depuis="quiz" cible="espace_vital" />
         <button
           type="button"
           onClick={recommencer}
