@@ -49,8 +49,21 @@ const outils = [
     </p>
 
     <div class="mt-8 grid gap-6 sm:grid-cols-2">
-      {outils.map((o) => (
-        <a href={o.href} class="card-lift block border border-sable-300 bg-sable-50 p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-terracotta-400">
+      {outils.map((o, i) => i === 0 ? (
+        <a href={o.href} class="group block border border-encre-900 bg-encre-900 p-6 text-sable-50 transition-colors duration-200 hover:border-terracotta-600 hover:bg-terracotta-600 sm:col-span-2 sm:px-8">
+          <span class="label block opacity-80">L'outil le plus complet</span>
+          <h2 class="mt-2 font-display text-2xl font-medium">{o.titre}&nbsp;→</h2>
+          <p class="mt-2 max-w-2xl opacity-90">{o.description}</p>
+        </a>
+      ) : (
+        <a
+          href={o.href}
+          class:list={[
+            'card-lift block border border-sable-400 bg-sable-50 p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-terracotta-400',
+            // Une carte seule sur la dernière ligne prend toute la largeur.
+            i === outils.length - 1 && outils.length % 2 === 0 && 'sm:col-span-2',
+          ]}
+        >
           <h2 class="font-display text-xl font-medium text-encre-900">{o.titre}</h2>
           <p class="mt-2 text-encre-700">{o.description}</p>
         </a>

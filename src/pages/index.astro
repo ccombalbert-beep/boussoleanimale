@@ -38,6 +38,12 @@ const indexChats = [...chats].sort(parNom);
 const derniersGuides = guides
   .sort((a, b) => b.data.dateMiseAJour.valueOf() - a.data.dateMiseAJour.valueOf())
   .slice(0, 3);
+
+// Duo de la bande d'accueil : un chien, un chat, avec leur crédit photo.
+const duo = [
+  chiens.find((r) => r.id === 'beagle'),
+  chats.find((r) => r.id === 'ragdoll'),
+].filter((r): r is NonNullable<typeof r> => Boolean(r));
 ---
 
 <Layout
@@ -73,16 +79,38 @@ const derniersGuides = guides
           <div class="border border-sable-400 bg-sable-50 px-6 py-5">
             <p class="text-sm text-encre-700">Budget mensuel</p>
             <p class="mt-1 font-display text-xl font-medium text-encre-900">Combien ça coûte ?</p>
-            <p class="mt-2 flex gap-5 text-sm">
-              <a href="/outils/cout-mensuel-chien/" class="font-medium text-terracotta-600 hover:text-terracotta-500">Pour un chien →</a>
-              <a href="/outils/cout-mensuel-chat/" class="font-medium text-terracotta-600 hover:text-terracotta-500">Pour un chat →</a>
+            <p class="-mb-3 mt-1 flex gap-5 text-sm">
+              <a href="/outils/cout-mensuel-chien/" class="inline-block py-3 font-medium text-terracotta-600 hover:text-terracotta-500">Pour un chien →</a>
+              <a href="/outils/cout-mensuel-chat/" class="inline-block py-3 font-medium text-terracotta-600 hover:text-terracotta-500">Pour un chat →</a>
             </p>
           </div>
         </div>
       </div>
       <p class="mt-5 text-sm text-encre-700">
-        <a href="/outils/" class="font-medium text-terracotta-600 hover:text-terracotta-500">Voir tous les outils →</a>
+        <a href="/outils/" class="inline-block py-3 font-medium text-terracotta-600 hover:text-terracotta-500">Voir tous les outils →</a>
       </p>
+      <div class="mt-8 grid grid-cols-2 gap-4 text-left">
+        {duo.map((entry) => (
+          <figure class="border border-sable-300 bg-sable-50 p-2">
+            <Image
+              src={entry.data.image}
+              alt={entry.data.imageAlt}
+              class="race-photo aspect-[4/3] w-full object-cover"
+              position={entry.data.imagePosition ?? 'center'}
+              width={560}
+              height={420}
+              loading="lazy"
+            />
+            {entry.data.imageCredit && (
+              <figcaption class="mt-2 px-1 text-xs italic text-encre-700">
+                {entry.data.nom} · {entry.data.imageCredit.auteur} ·{' '}
+                <a href={entry.data.imageCredit.lienLicence} class="not-italic hover:text-terracotta-600" rel="license">{entry.data.imageCredit.licence}</a>{' '}
+                · <a href={entry.data.imageCredit.source} class="not-italic hover:text-terracotta-600">source</a>
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -95,7 +123,7 @@ const derniersGuides = guides
   <section class="mx-auto max-w-5xl px-4 pb-16">
     <div class="flex items-baseline justify-between">
       <h2 class="label text-terracotta-600">Fiches à la une</h2>
-      <a href="/chiens/" class="text-sm font-medium text-encre-700 hover:text-terracotta-600">Toutes les races →</a>
+      <a href="/chiens/" class="inline-block py-3 text-sm font-medium text-encre-700 hover:text-terracotta-600">Toutes les races →</a>
     </div>
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {racesAffichees.map(({ entry, espece }, i) => (
@@ -120,7 +148,7 @@ const derniersGuides = guides
             <h3 class="font-display text-lg font-medium text-encre-900 transition-colors group-hover:text-terracotta-600">
               {entry.data.nom}
             </h3>
-            <p class="mt-1 line-clamp-2 text-sm text-encre-700">{entry.data.resume}</p>
+            <p class="mt-1 line-clamp-3 text-sm text-encre-700">{entry.data.resume}</p>
           </div>
         </a>
       ))}
@@ -179,7 +207,7 @@ const derniersGuides = guides
     <section class="mx-auto max-w-5xl px-4 py-16">
       <div class="flex items-baseline justify-between">
         <h2 class="label text-terracotta-600">Derniers guides</h2>
-        <a href="/guides/" class="text-sm font-medium text-encre-700 hover:text-terracotta-600">Tous les guides →</a>
+        <a href="/guides/" class="inline-block py-3 text-sm font-medium text-encre-700 hover:text-terracotta-600">Tous les guides →</a>
       </div>
       <div class="mt-6 grid gap-6 sm:grid-cols-3">
         {derniersGuides.map((guide) => (

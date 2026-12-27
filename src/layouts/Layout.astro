@@ -31,7 +31,7 @@ interface Props {
 const {
   title,
   description,
-  image = '/images/og-default.jpg',
+  image = '/images/og-boussole-animale.jpg',
   imageWidth = 1200,
   imageHeight = 630,
   imageAlt = 'Boussole Animale, le guide indépendant des chiens et des chats : un chien noir et blanc au bord de l’eau.',
@@ -130,8 +130,12 @@ const websiteSchema = {
 
     <header class="border-b border-sable-300">
       <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
-        <a href="/" class="font-display text-xl italic text-encre-900">
-          Boussole<span class="text-terracotta-500 not-italic">·</span>Animale
+        <a href="/" class="flex items-center gap-2.5 font-display text-xl italic text-encre-900">
+          <svg class="h-8 w-8 shrink-0" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="15.5" fill="#15130f" stroke="var(--color-sable-400)" stroke-width="1" />
+            <path d="M16,5 L18.8,13.2 L27,16 L18.8,18.8 L16,27 L13.2,18.8 L5,16 L13.2,13.2 Z" fill="#c69447" />
+          </svg>
+          <span>Boussole<span class="text-terracotta-500 not-italic">·</span>Animale</span>
         </a>
         <div class="flex items-center gap-3">
           <nav class="hidden gap-6 text-sm font-medium text-encre-700 sm:flex" aria-label="Navigation principale">
@@ -178,17 +182,17 @@ const websiteSchema = {
     <footer class="relative overflow-hidden border-t border-sable-300 bg-sable-50">
       <CompassMark class="pointer-events-none absolute -bottom-8 -right-8 h-40 w-40" />
       <div class="relative mx-auto max-w-5xl px-4 py-10 text-sm text-encre-700">
-        <div class="flex flex-wrap gap-x-8 gap-y-2">
-          <a href="/a-propos/" class="hover:text-terracotta-600">À propos</a>
-          <a href="/methodologie/" class="hover:text-terracotta-600">Méthodologie</a>
-          <a href="/contact/" class="hover:text-terracotta-600">Contact</a>
-          <a href="/mentions-legales/" class="hover:text-terracotta-600">Mentions légales</a>
-          <a href="/confidentialite/" class="hover:text-terracotta-600">Confidentialité</a>
-          <a href="/conditions-utilisation/" class="hover:text-terracotta-600">Conditions d'utilisation</a>
+        <div class="flex flex-wrap gap-x-8">
+          <a href="/a-propos/" class="inline-flex min-h-11 items-center hover:text-terracotta-600">À propos</a>
+          <a href="/methodologie/" class="inline-flex min-h-11 items-center hover:text-terracotta-600">Méthodologie</a>
+          <a href="/contact/" class="inline-flex min-h-11 items-center hover:text-terracotta-600">Contact</a>
+          <a href="/mentions-legales/" class="inline-flex min-h-11 items-center hover:text-terracotta-600">Mentions légales</a>
+          <a href="/confidentialite/" class="inline-flex min-h-11 items-center hover:text-terracotta-600">Confidentialité</a>
+          <a href="/conditions-utilisation/" class="inline-flex min-h-11 items-center hover:text-terracotta-600">Conditions d'utilisation</a>
           <button
             type="button"
             data-ouvrir-cookies
-            class="hover:text-terracotta-600"
+            class="inline-flex min-h-11 items-center hover:text-terracotta-600"
           >
             Gérer les cookies
           </button>
