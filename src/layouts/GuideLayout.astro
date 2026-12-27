@@ -26,6 +26,8 @@ const ogImage = await getImage({
 
 // Comme pour les races similaires : on ne linke que les fiches déjà publiées.
 const [chiensPublies, chatsPublies] = await Promise.all([getCollection('chiens'), getCollection('chats')]);
+// Nom affiché avec ses accents (« Européen »), pas reconstruit depuis l'adresse.
+const nomParSlug = new Map([...chiensPublies, ...chatsPublies].map((entry) => [entry.id, entry.data.nom]));
 const slugsPublies = new Set([...chiensPublies.map((e) => e.id), ...chatsPublies.map((e) => e.id)]);
 const racesLieesPubliees = (data.racesLiees ?? []).filter((r) => slugsPublies.has(r.slug));
 
@@ -144,7 +146,7 @@ const faqSchema = data.faq && data.faq.length > 0
               href={`/${espece === 'chien' ? 'chiens' : 'chats'}/races/${slug}/`}
               class="border border-sable-400 px-4 py-2 text-sm font-medium hover:border-terracotta-400 hover:text-terracotta-600"
             >
-              {slug.replace(/-/g, ' ')}
+              {nomParSlug.get(slug)}
             </a>
           ))}
         </div>

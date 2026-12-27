@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     `> Guide indépendant en français sur les races de chiens et de chats : ${chiens.length} fiches de chiens et ${chats.length} fiches de chats avec sources citées, guides comparatifs et outils gratuits (quiz de race, calculateurs de budget et d'espace vital). Éditeur : ${AUTEUR.nom}, à titre non professionnel.`,
     '',
-    'Chaque fiche indique sa date de mise à jour et ses sources. Les budgets sont des estimations sourcées, pas des devis ; la méthode et ses limites sont décrites dans la page Méthodologie.',
+    'Chaque fiche indique sa date de mise à jour et ses sources. Les budgets sont des estimations éditoriales, pas des relevés sourcés ni des devis ; la méthode et ses limites sont décrites dans la page Méthodologie.',
     '',
     '## À savoir',
     '',
