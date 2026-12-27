@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { webApplicationSchema } from '../../lib/schemas';
 import CalculateurCout from '../../components/CalculateurCout.tsx';
 
@@ -51,6 +52,7 @@ const appSchema = webApplicationSchema({
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appSchema)} is:inline />
   <div class="mx-auto max-w-3xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Outils', href: '/outils/' }, { label: 'Coût mensuel d’un chien' }]} />
     <p class="label text-terracotta-600">Calculateur</p>
     <h1 class="mt-2 font-display text-3xl font-medium text-encre-900">Combien coûte un chien par mois ?</h1>
     <p class="mt-3 text-encre-700">

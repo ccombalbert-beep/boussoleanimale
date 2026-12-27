@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import DiagnosticUnifie from '../../components/DiagnosticUnifie.tsx';
 import type { RaceDiagnosticItem } from '../../lib/scoringDiagnostic';
 import { webApplicationSchema } from '../../lib/schemas';
@@ -96,6 +97,7 @@ const appSchema = webApplicationSchema({
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appSchema)} is:inline />
   <div class="mx-auto max-w-2xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Outils', href: '/outils/' }, { label: 'Diagnostic complet' }]} />
     <p class="label text-terracotta-600">Diagnostic complet</p>
     <h1 class="mt-2 font-display text-3xl font-medium text-encre-900">Quelle race pour votre mode de vie, vraiment ?</h1>
     <p class="mt-3 text-encre-700">

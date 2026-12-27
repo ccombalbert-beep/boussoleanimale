@@ -3,6 +3,7 @@ import Sources from "../components/Sources.astro";
 import { Image, getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
+import { dimensionsPartage } from '../lib/seo';
 import { AUTEUR, auteurSchema } from '../lib/auteur';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BoutonFavori from '../components/BoutonFavori.tsx';
@@ -16,10 +17,10 @@ interface Props {
 
 const { data, slug } = Astro.props;
 
+const formatPartage = dimensionsPartage(data.image.width, data.image.height);
 const ogImage = await getImage({
   src: data.image,
-  width: 1200,
-  height: 630,
+  ...formatPartage,
   position: data.imagePosition ?? 'center',
   format: 'jpg',
 });
@@ -69,7 +70,7 @@ const faqSchema = data.faq && data.faq.length > 0
   : null;
 ---
 
-<Layout title={data.titreCourt ?? data.titre} description={data.resume} image={ogImage.src} imageWidth={1200} imageHeight={630}>
+<Layout title={data.titreCourt ?? data.titre} description={data.resume} image={ogImage.src} imageWidth={formatPartage.width} imageHeight={formatPartage.height} imageAlt={data.imageAlt} type="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} is:inline />
   {faqSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />}
   <article class="mx-auto max-w-3xl px-4 py-10">

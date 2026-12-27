@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { webApplicationSchema } from '../../lib/schemas';
 import QuizRace from '../../components/QuizRace.tsx';
 import type { RaceQuizItem } from '../../lib/scoringQuiz';
@@ -66,11 +67,12 @@ const appSchema = webApplicationSchema({
 
 <Layout
   title="Quelle race de chien me correspond ?"
-  description="Répondez à 7 questions simples sur votre logement, la taille souhaitée, votre budget et votre expérience pour découvrir les races de chiens qui vous correspondent vraiment."
+  description="7 questions sur votre logement, la taille souhaitée, votre budget et votre expérience pour trouver les races de chiens qui vous correspondent."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appSchema)} is:inline />
   <div class="mx-auto max-w-2xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Outils', href: '/outils/' }, { label: 'Quiz race' }]} />
     <p class="label text-terracotta-600">Outil interactif</p>
     <h1 class="mt-2 font-display text-3xl font-medium text-encre-900">Quelle race de chien me correspond ?</h1>
     <p class="mt-3 text-encre-700">

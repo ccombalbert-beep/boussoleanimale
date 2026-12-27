@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 ---
 
 <Layout
@@ -7,6 +8,7 @@ import Layout from '../layouts/Layout.astro';
   description="Politique de confidentialité de Boussole Animale : données collectées, cookies et vos droits RGPD."
 >
   <div class="mx-auto max-w-2xl px-4 py-12">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Confidentialité' }]} />
     <h1 class="font-display text-3xl font-medium text-encre-900">Politique de confidentialité</h1>
     <p class="mt-2 text-sm text-encre-700/80">Dernière mise à jour : 11 décembre 2026</p>
 
