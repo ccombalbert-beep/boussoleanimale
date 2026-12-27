@@ -152,6 +152,18 @@
     if (!lireConsentement()) ouvrir('simple');
   }
 
+  // Hauteur du bandeau (0 quand il est fermé), pour que la barre « Comparer »
+  // se place au-dessus au lieu d'être recouverte. Republiée après chaque
+  // navigation, qui efface le style de <html>.
+  const publierHauteur = () => {
+    const hauteur = document.getElementById('bandeau-cookies')?.offsetHeight ?? 0;
+    document.documentElement.style.setProperty('--hauteur-bandeau', `${hauteur}px`);
+  };
+  const observateur = new ResizeObserver(publierHauteur);
+  const bandeauCookies = document.getElementById('bandeau-cookies');
+  if (bandeauCookies) observateur.observe(bandeauCookies);
+  document.addEventListener('astro:after-swap', publierHauteur);
+
   document.addEventListener('astro:page-load', initBandeauCookies);
 
   // Délégation plutôt qu'un onclick en ligne : la CSP du site (script-src sans
