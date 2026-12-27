@@ -141,7 +141,7 @@ export default function CalculateurEspaceVital({ races }: Props) {
               </ul>
               {notes.length > 0 && (
                 <div class="mt-4 border-t border-sable-300 pt-3">
-                  <p class="text-xs font-medium uppercase tracking-wide text-encre-700/70">À savoir</p>
+                  <p class="text-xs font-medium uppercase tracking-wide text-encre-700">À savoir</p>
                   <ul class="mt-1.5 space-y-1 text-sm text-encre-700">
                     {notes.map((note) => (
                       <li key={note} class="flex gap-2">
