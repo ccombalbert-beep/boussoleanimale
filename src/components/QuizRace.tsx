@@ -31,7 +31,7 @@ const QUESTIONS = [
     label: "Combien de temps pouvez-vous consacrer à l'exercice de votre chien chaque jour ?",
     options: [
       { value: 'faible', label: 'Moins de 30 minutes' },
-      { value: 'modere', label: '30 minutes à 1h' },
+      { value: 'modere', label: '30 minutes à 1h30' },
       { value: 'eleve', label: 'Plus d\'1h30, activement' },
     ],
   },
