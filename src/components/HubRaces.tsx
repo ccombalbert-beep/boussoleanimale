@@ -207,7 +207,7 @@ export default function HubRaces({ races, espece }: Props) {
                   </div>
                   <div class="p-4">
                     <h2 class="font-display text-lg font-medium text-encre-900 transition-colors group-hover:text-terracotta-600">{race.nom}</h2>
-                    <p class="mt-1 line-clamp-2 text-sm text-encre-700">{race.resume}</p>
+                    <p class="mt-1 line-clamp-3 text-sm text-encre-700">{race.resume}</p>
                     <p class="reveal-on-touch mt-2 text-xs text-encre-700/80">{traits.join(' · ')}</p>
                   </div>
                 </a>
