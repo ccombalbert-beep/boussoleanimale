@@ -32,7 +32,7 @@ export const DESCRIPTIONS_COURTES: Record<string, string> = {
   '/chats/races/persan/':
     'Calme et au visage aplati, le Persan paie sa morphologie : troubles respiratoires, oculaires et rénaux documentés, à connaître avant d’adopter.',
   '/chats/races/ragdoll/':
-    'Le Ragdoll se relâche quand on le porte, d’où son nom de « poupée de chiffon ». Ce calme extrême interdit de le laisser sortir sans surveillance.',
+    'Très calme et confiant, le Ragdoll doit son nom de « poupée de chiffon » à la chatte fondatrice de la race. Pas de sortie sans surveillance.',
   '/chats/races/sacre-de-birmanie/':
     'Les gants blancs du Sacré de Birmanie ont une histoire plus française que sacrée : un croisement Persan-Siamois de 1920, à la génétique complexe.',
   '/chats/races/siamois/':
@@ -71,7 +71,7 @@ export const DESCRIPTIONS_COURTES: Record<string, string> = {
   '/chiens/races/golden-retriever/':
     'Excellent chien de famille, le Golden Retriever cache un risque sous-estimé : un taux de cancer parmi les plus élevés de toutes les races.',
   '/chiens/races/husky-siberien/':
-    'Chien de traîneau des Tchouktches, le Husky Sibérien n’aboie presque jamais mais hurle, et son instinct de fugue égale son besoin d’exercice.',
+    'Chien de traîneau des Tchouktches, le Husky Sibérien aboie peu mais hurle volontiers, et son instinct de fugue égale son besoin d’exercice.',
   '/chiens/races/labrador/':
     'Très répandu pour sa polyvalence, le Labrador a une gourmandise génétiquement documentée qui l’expose particulièrement à l’obésité.',
   '/chiens/races/malinois/':
